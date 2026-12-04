@@ -1,0 +1,38 @@
+/* El ancho lo define el contenedor: el boton ocupa todo el host */
+:host {
+  display: block;
+}
+
+button {
+  width: 100%;
+  height: 68px;
+  border: none;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 19px;
+  color: #FFF;
+  background-color: var(--admin-lilac);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+button:hover:enabled {
+  background-color: var(--admin-lilac-hover);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--admin-dark);
+  outline-offset: 3px;
+}
+
+button:disabled {
+  color: var(--admin-disabled-text);
+  background-color: var(--admin-disabled-bg);
+  cursor: not-allowed;
+}
+
+@media screen and (min-width: 768px) {
+  button {
+    font-size: 21px;
+  }
+}
