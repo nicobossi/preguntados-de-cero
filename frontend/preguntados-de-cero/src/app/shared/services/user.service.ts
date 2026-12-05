@@ -4,7 +4,7 @@ import { LoadStateService } from "@/app/core/services/load-state/load-state.serv
 import { HttpClient } from "@angular/common/http";
 import { JwtService } from "@/app/core/services/auth/jwt.service";
 import { NavegateService } from "@/app/core/services/navegate/navegate.services";
-import { environment } from "@/environments/environment.development";
+import { environment } from "@/environments/environment";
 
 @Injectable({
   providedIn: 'root'
@@ -19,6 +19,10 @@ export class UserService {
 
   save(user: User) {
     this.user.set(user);
+  }
+
+  clear() {
+    this.user.set(null);
   }
 
   findUser() {

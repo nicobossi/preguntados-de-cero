@@ -28,4 +28,8 @@ export class JwtService implements AuthenticationService<HttpHeaders> {
     const { exp } = jwtDecode(token);
     return exp! * 1000 < Date.now();
   }
+
+  removeToken() {
+    localStorage.removeItem("TOKEN_KEY");
+  }
 }
