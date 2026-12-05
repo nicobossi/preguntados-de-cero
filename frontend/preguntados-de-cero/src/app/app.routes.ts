@@ -3,7 +3,8 @@ import { Level } from './features/level/level';
 import { InitGame } from './features/init-game/init-game';
 import {Theme} from '@/app/features/theme/theme';
 import {
-  ADD_PAGE_URL,
+  ADMIN_LEVEL_URL,
+  ADMIN_URL,
   END_GAME_URL,
   HOME_URL,
   LEVEL_URL,
@@ -19,7 +20,9 @@ import {Recap} from '@/app/features/recap/recap';
 import {EndGame} from '@/app/features/end-game/end-game';
 import { ErrorServerPage } from './core/pages/error-server-page/error-server-page';
 import { Login } from './features/login/login';
-import { Add } from './features/add/add';
+import { AdminLayout } from './features/admin/admin-layout';
+import { AdminLevel } from './features/admin/level/admin-level';
+import { authGuard } from './core/services/auth/auth.guard';
 
 export const routes: Routes = [
   {
@@ -55,8 +58,13 @@ export const routes: Routes = [
     component: Login
   },
   {
-    path: ADD_PAGE_URL,
-    component: Add
+    path: ADMIN_URL,
+    component: AdminLayout,
+    canActivate: [authGuard],
+    children: [
+      { path: '', redirectTo: ADMIN_LEVEL_URL, pathMatch: 'full' },
+      { path: ADMIN_LEVEL_URL, component: AdminLevel }
+    ]
   },
   {
     path: '**',

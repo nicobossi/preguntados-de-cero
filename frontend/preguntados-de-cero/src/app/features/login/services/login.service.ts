@@ -28,7 +28,7 @@ export class LoginService {
       next: (response) => {
         this.jwtService.auth(response.headers);
         this.userService.save(response.body!);
-        this.navegationService.goAddAdmin();
+        this.navegationService.goAdmin();
       },
       error: (error) => this.error.set(error),
       complete: () => this.loading.set(false)
