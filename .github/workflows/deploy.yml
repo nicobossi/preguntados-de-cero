@@ -79,7 +79,7 @@ jobs:
           chmod 644 ~/.ssh/known_hosts
 
       - name: Copiar docker-compose a la VPS
-        run: scp docker-compose.yaml Caddyfile "$VPS_USER@$VPS_HOST:$APP_DIR/"
+        run: scp docker-compose.yml Caddyfile "$VPS_USER@$VPS_HOST:$APP_DIR/"
 
       - name: Pull y up en la VPS
         env:
