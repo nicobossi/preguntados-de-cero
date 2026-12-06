@@ -1,0 +1,12 @@
+<article
+  (animationend)="onFinishAnimation()"
+  class="glass-card-container glass-container">
+    <div
+      [class]="cardContainerClass()">
+      <div class="card" [class]="cardClass()">
+        <app-level-header [level]="difficulty().level" />
+        <app-theme-names-container [themes]="difficulty().themes" />
+        <app-level-button (navegate)="navegate()"/>
+      </div>
+    </div>
+  </article>

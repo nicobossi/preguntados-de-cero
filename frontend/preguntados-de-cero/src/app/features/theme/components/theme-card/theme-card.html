@@ -1,0 +1,9 @@
+<div class="theme-card-wrapper">
+  <app-themes-buttons-container
+    [theme]="theme"
+    [isDescriptionVisible]="isDescriptionVisible" />
+
+  @if (isDescriptionVisible()) {
+    <app-theme-description [theme]="theme" />
+  }
+</div>

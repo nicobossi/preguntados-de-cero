@@ -1,0 +1,15 @@
+<section>
+  <app-themes-name-card
+    (onOffChange)="onOffChange()"
+    [themes]="getDifficulty.themes"
+    [isChange]="getIsChange"
+  />
+  <div class="level-sheet-container">
+    <app-level-sheet
+      (onOffChange)="onOffChange()"
+      [difficulty]="getDifficulty"
+      [isChange]="getIsChange"
+    />
+    <app-movement-buttons />
+  </div>
+</section>

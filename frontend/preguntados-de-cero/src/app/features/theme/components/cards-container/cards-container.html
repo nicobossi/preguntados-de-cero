@@ -1,0 +1,7 @@
+<section>
+  <div>
+    @for(theme of getThemes; track theme.id) {
+      <app-theme-card [theme]="theme" />
+    }
+  </div>
+</section>

@@ -1,0 +1,15 @@
+<nav aria-label="Secciones principales">
+  @for (section of sections(); track section.label) {
+    @if (section.disabled) {
+      <span class="tab tab--disabled" aria-disabled="true">{{ section.label }}</span>
+    } @else {
+      <a
+        class="tab"
+        [routerLink]="section.path"
+        routerLinkActive="tab--active"
+        ariaCurrentWhenActive="page">
+        {{ section.label }}
+      </a>
+    }
+  }
+</nav>

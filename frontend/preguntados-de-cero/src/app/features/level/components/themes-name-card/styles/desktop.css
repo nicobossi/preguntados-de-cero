@@ -1,0 +1,10 @@
+
+
+@media screen and (min-width: 1200px) {
+
+  .glass-container {
+    max-height: none;
+    min-width: 30vw;
+    max-width: none;
+  }
+}

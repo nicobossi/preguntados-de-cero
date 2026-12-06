@@ -1,0 +1,11 @@
+@if(this.questionsService.getIsLoading) {
+  <app-state-loader />
+}
+@else {
+  <section class="next-container">
+    <div>
+      <app-question-container />
+      <app-option-list-container />
+    </div>
+  </section>
+}

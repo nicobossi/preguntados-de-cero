@@ -1,0 +1,12 @@
+header {
+  height: 20vh;
+  display: grid;
+  place-items: center;
+}
+
+header h2 {
+  text-align: center;
+  font-family: var(--app-font), serif;
+  color: #FFFFFF;
+}
+

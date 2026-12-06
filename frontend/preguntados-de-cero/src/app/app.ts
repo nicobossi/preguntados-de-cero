@@ -1,11 +1,11 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+import { Toast } from './shared/components/toast/toast';
 
 @Component({
   selector: 'app-root',
-  imports: [],
-  template: `
-    <p>Preguntados de cero</p>
-  `,
+  imports: [RouterOutlet, Toast],
+  templateUrl: './app.html'
 })
 export class App {
 
