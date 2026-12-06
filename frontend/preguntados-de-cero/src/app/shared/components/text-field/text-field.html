@@ -1,0 +1,10 @@
+<label [attr.for]="fieldId()">{{ label() }}</label>
+<input
+  type="text"
+  autocomplete="off"
+  [id]="fieldId()"
+  [name]="fieldId()"
+  [attr.inputmode]="inputMode()"
+  [placeholder]="placeholder()"
+  [value]="value()"
+  (input)="onInput($event)" />

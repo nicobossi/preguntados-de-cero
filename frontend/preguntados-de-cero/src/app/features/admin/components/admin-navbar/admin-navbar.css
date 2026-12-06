@@ -1,0 +1,66 @@
+:host {
+  display: block;
+  --tab-radius: 30px;
+}
+
+nav {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  background-color: var(--clear-background);
+}
+
+.tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 64px;
+  font-size: 19px;
+  color: #000;
+  text-decoration: none;
+  user-select: none;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.tab:not(.tab--disabled):hover {
+  background-color: #E7E7EB;
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--admin-dark);
+  outline-offset: -4px;
+}
+
+.tab--disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* La pestaña activa se funde con el bloque lila de la pantalla */
+.tab--active,
+.tab--active:hover {
+  z-index: 2;
+  color: #FFF;
+  background-color: var(--admin-lilac);
+  border-radius: var(--tab-radius) var(--tab-radius) 0 0;
+}
+
+.tab--active:first-child {
+  border-top-left-radius: 0;
+}
+
+.tab--active:last-child {
+  border-top-right-radius: 0;
+}
+
+@media screen and (min-width: 768px) {
+  :host {
+    --tab-radius: 32px;
+  }
+
+  .tab {
+    height: 74px;
+    font-size: 21px;
+  }
+}

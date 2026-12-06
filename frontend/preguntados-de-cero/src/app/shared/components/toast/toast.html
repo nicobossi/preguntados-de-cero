@@ -1,0 +1,26 @@
+@for (toast of visible(); track toast.id) {
+  <div
+    class="toast"
+    [class.toast--error]="toast.type === 'error'"
+    [class.toast--success]="toast.type === 'success'"
+    role="alert"
+    aria-live="assertive">
+    <div class="toast__header">
+      <div class="toast__heading">
+        <svg class="toast__icon" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+          <circle cx="11" cy="11" r="9.7" stroke="currentColor" stroke-width="1.6" />
+          @if (toast.type === 'success') {
+            <path d="M7.2 11.3L9.8 13.9L15 8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          } @else {
+            <path d="M8 8L14 14M14 8L8 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          }
+        </svg>
+        <h3 class="toast__title">{{ toast.title }}</h3>
+      </div>
+      <button type="button" class="toast__close" aria-label="Cerrar notificación" (click)="service.dismiss()">
+        &#10005;
+      </button>
+    </div>
+    <p class="toast__message">{{ toast.message }}</p>
+  </div>
+}

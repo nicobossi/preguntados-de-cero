@@ -1,4 +1,4 @@
-import {ADD_PAGE_URL, END_GAME_URL, LEVEL_URL, LOGIN_URL, QUESTION_URL, RECAP_URL, SERVER_ERROR_URL, THEME_URL} from "@/app/shared/routes/routes";
+import {ADMIN_URL, END_GAME_URL, LEVEL_URL, LOGIN_URL, QUESTION_URL, RECAP_URL, SERVER_ERROR_URL, THEME_URL} from "@/app/shared/routes/routes";
 import { inject, Injectable } from "@angular/core";
 import { Router } from "@angular/router";
 
@@ -36,8 +36,8 @@ export class NavegateService {
     this.router.navigate([RECAP_URL]);
   }
 
-  goAddAdmin() {
-    this.router.navigate([ADD_PAGE_URL]);
+  goAdmin() {
+    this.router.navigate([ADMIN_URL]);
   }
 
   goLogin() {

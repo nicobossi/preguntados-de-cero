@@ -26,6 +26,17 @@
   --gradient-background: linear-gradient(0deg,rgb(232, 241, 255) 0%, rgb(250, 250, 250) 100%);
 
 
+  /* Panel de administracion */
+  --admin-lilac: #A395DF;
+  --admin-lilac-hover: #9585D6;
+  --admin-dark: #3F2773;
+  --admin-muted: #6E6A7C;
+  --admin-canvas: #E3E1EC;
+  --admin-disabled-bg: #DCD8EC;
+  --admin-disabled-text: #B8B5C4;
+  --admin-text-on-dark: #E5E1F0;
+  --admin-error: #E55353;
+  --admin-success: #6DD47E;
   --app-font: Inter;
 }
 
@@ -42,6 +53,3 @@ body {
 
 /*EBC554*/
 /*4662DE*/
-
-
-

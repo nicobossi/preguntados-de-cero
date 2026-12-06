@@ -8,4 +8,5 @@ export const END_GAME_URL = "endgame";
 export const RECAP_URL = "recap";
 export const SERVER_ERROR_URL = "error";
 export const LOGIN_URL = "login";
-export const ADD_PAGE_URL = "add"
+export const ADMIN_URL = "admin";
+export const ADMIN_LEVEL_URL = "level";

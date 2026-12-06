@@ -1,0 +1,20 @@
+<div class="backdrop" (click)="onCancel.emit()">
+  <div
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="confirm-modal-title"
+    aria-describedby="confirm-modal-message"
+    (click)="$event.stopPropagation()">
+    <h2 id="confirm-modal-title" class="modal__title">{{ title() }}</h2>
+    <p id="confirm-modal-message" class="modal__message">{{ message() }}</p>
+    <div class="modal__actions">
+      <button #cancelButton type="button" class="modal__button" (click)="onCancel.emit()">
+        {{ cancelLabel() }}
+      </button>
+      <button type="button" class="modal__button modal__button--primary" (click)="onConfirm.emit()">
+        {{ confirmLabel() }}
+      </button>
+    </div>
+  </div>
+</div>
