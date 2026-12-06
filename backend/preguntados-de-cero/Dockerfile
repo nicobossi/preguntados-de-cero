@@ -20,4 +20,4 @@ COPY --from=builder /preguntados-de-cero/build/libs/*.jar /preguntados-de-cero/a
 
 EXPOSE 8080
 
-ENTRYPOINT ["java", "-jar", "app.jar"]
+ENTRYPOINT ["java", "-jar", "app.jar", "--spring.profiles.active=prod"]
