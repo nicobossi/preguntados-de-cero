@@ -10,7 +10,7 @@ concurrency:
 
 env:
   REGISTRY: ghcr.io
-  APP_DIR: /opt/deploy-vps-sin-docker
+  APP_DIR: /opt/preguntados-de-cero
 
 jobs:
   build-and-push:
