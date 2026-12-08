@@ -1,0 +1,3 @@
+nfb.com.ar, www.nfb.com.ar {
+    reverse_proxy web:80
+}
