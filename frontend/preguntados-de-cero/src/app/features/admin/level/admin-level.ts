@@ -6,13 +6,15 @@ import { PillButton } from '@/app/shared/components/pill-button/pill-button';
 import { TextField } from '@/app/shared/components/text-field/text-field';
 import { isNaturalNumber } from '@/app/shared/utils/natural-number';
 import { registerErrorMessage } from '@/app/shared/utils/register-error-message';
+import { AdminForm } from '../components/admin-form/admin-form';
 import { LEVEL_MESSAGES } from './level-messages';
 import { LevelRegisterService } from './services/level-register.service';
 
 @Component({
   selector: 'app-admin-level',
-  imports: [TextField, PillButton],
+  imports: [AdminForm, TextField, PillButton],
   providers: [LevelRegisterService, LoadStateService],
+  host: { class: 'accent-lilac' },
   templateUrl: './admin-level.html',
   styleUrl: './admin-level.css',
 })
@@ -46,9 +48,7 @@ export class AdminLevel {
     this.toast.dismiss();
   }
 
-  protected register(event: Event) {
-    event.preventDefault();
-
+  protected register() {
     const value = this.level().trim();
     if (!this.canSubmit()) return;
 

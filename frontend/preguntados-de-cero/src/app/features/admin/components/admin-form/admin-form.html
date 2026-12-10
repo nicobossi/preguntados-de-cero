@@ -1,0 +1,13 @@
+<form class="admin-form" novalidate (submit)="onSubmit($event)">
+  <section class="admin-form__hero">
+    <div class="admin-form__fields">
+      <ng-content />
+    </div>
+  </section>
+
+  <div class="admin-form__actions">
+    <div class="admin-form__action">
+      <ng-content select="[actions]" />
+    </div>
+  </div>
+</form>
