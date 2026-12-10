@@ -8,7 +8,6 @@ import java.util.List;
 
 @Repository
 public interface ThemeDAO extends JpaRepository<Theme,Long> {
-    List<Theme> findAllByDifficulty_Level(Integer difficultyLevel);
-
     List<Theme> findAllByDifficultyId(Long difficultyId);
+    boolean existsByNameIgnoreCaseAndDifficulty_Id(String name, Long difficultyId);
 }
