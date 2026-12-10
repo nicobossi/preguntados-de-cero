@@ -11,9 +11,21 @@ export class TextField {
   label = input.required<string>();
   placeholder = input('');
   inputMode = input<'text' | 'numeric'>('text');
+  /** true: textarea con scroll interno. La altura visible se define con `rows`. */
+  multiline = input(false);
+  rows = input(3);
+  /** Tope de caracteres: el navegador impide seguir escribiendo y recorta lo que se pega. */
+  maxLength = input<number | null>(null);
   value = model('');
 
   protected onInput(event: Event) {
-    this.value.set((event.target as HTMLInputElement).value);
+    const field = event.target as HTMLInputElement | HTMLTextAreaElement;
+    const limit = this.maxLength();
+
+    // Respaldo del atributo maxlength (ej. texto que entra por IME o autocompletado)
+    if (limit !== null && field.value.length > limit) {
+      field.value = field.value.slice(0, limit);
+    }
+    this.value.set(field.value);
   }
 }
