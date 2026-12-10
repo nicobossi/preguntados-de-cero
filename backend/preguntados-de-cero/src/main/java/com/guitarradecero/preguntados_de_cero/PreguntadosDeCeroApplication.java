@@ -21,7 +21,8 @@ public class PreguntadosDeCeroApplication {
                 registry.addMapping("/**")
                         .allowedOrigins(
                                 "http://localhost:4200",
-                                "https://preguntadosdecero.up.railway.app"
+                                "https://nfb.com.ar",
+                                "https://www.nfb.com.ar"
                         )
                         .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
                         .allowedHeaders("*")
