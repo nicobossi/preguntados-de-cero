@@ -52,7 +52,7 @@ class DifficultyServiceImplTest extends IntegrationTest {
         Difficulty persistDifficulty = service.save(difficulty);
         Difficulty persistDifficulty1 = service.save(difficulty1);
 
-        List<Difficulty> difficulties = service.allLevelsWithThemes();
+        List<Difficulty> difficulties = service.getAllDifficulties();
 
         Difficulty foundDifficulty = difficulties.stream()
                 .filter(d -> d.getId().equals(persistDifficulty.getId())).toList().getFirst();
@@ -76,7 +76,7 @@ class DifficultyServiceImplTest extends IntegrationTest {
         service.save(difficulty1);
         service.save(difficulty2);
 
-        List<Difficulty> difficulties = service.allLevelsWithThemes();
+        List<Difficulty> difficulties = service.getAllDifficulties();
 
         Difficulty difficultyWithThemes1 = difficulties.getFirst();
         Difficulty difficultyWithThemes2 = difficulties.getLast();
