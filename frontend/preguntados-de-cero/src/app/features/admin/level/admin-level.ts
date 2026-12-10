@@ -1,30 +1,30 @@
-import { HttpErrorResponse, HttpStatusCode } from '@angular/common/http';
 import { Component, computed, DestroyRef, effect, inject, signal } from '@angular/core';
-import { finalize } from 'rxjs';
-import { SessionService } from '@/app/core/services/session/session.service';
+import { LoadStateService } from '@/app/core/services/load-state/load-state.service';
 import { ToastService } from '@/app/core/services/toast/toast.service';
 import { UnsavedChangesService } from '@/app/core/services/unsaved-changes/unsaved-changes.service';
 import { PillButton } from '@/app/shared/components/pill-button/pill-button';
 import { TextField } from '@/app/shared/components/text-field/text-field';
 import { isNaturalNumber } from '@/app/shared/utils/natural-number';
-import { LEVEL_MESSAGES, registerErrorMessage } from './level-messages';
+import { registerErrorMessage } from '@/app/shared/utils/register-error-message';
+import { LEVEL_MESSAGES } from './level-messages';
 import { LevelRegisterService } from './services/level-register.service';
 
 @Component({
   selector: 'app-admin-level',
   imports: [TextField, PillButton],
+  providers: [LevelRegisterService, LoadStateService],
   templateUrl: './admin-level.html',
   styleUrl: './admin-level.css',
 })
 export class AdminLevel {
   private levelRegister = inject(LevelRegisterService);
   private toast = inject(ToastService);
-  private session = inject(SessionService);
   private unsavedChanges = inject(UnsavedChangesService);
 
   protected level = signal('');
-  protected submitting = signal(false);
-  protected canSubmit = computed(() => this.level().trim().length > 0 && !this.submitting());
+  protected canSubmit = computed(
+    () => this.level().trim().length > 0 && !this.levelRegister.getIsLoading
+  );
 
   constructor() {
     effect(() => {
@@ -57,24 +57,13 @@ export class AdminLevel {
       return;
     }
 
-    this.submitting.set(true);
-    this.levelRegister
-      .register(Number(value))
-      .pipe(finalize(() => this.submitting.set(false)))
-      .subscribe({
-        next: () => {
-          this.level.set('');
-          this.toast.success(LEVEL_MESSAGES.registered);
-        },
-        error: (error: HttpErrorResponse) => this.onRegisterError(error),
-      });
-  }
-
-  private onRegisterError(error: HttpErrorResponse) {
-    if (error.status === HttpStatusCode.Unauthorized) {
-      this.session.expire();
-    } else {
-      this.toast.error(registerErrorMessage(error.status));
-    }
+    this.levelRegister.register(
+      Number(value),
+      () => {
+        this.level.set('');
+        this.toast.success(LEVEL_MESSAGES.registered);
+      },
+      (error) => this.toast.error(registerErrorMessage(error.status, LEVEL_MESSAGES))
+    );
   }
 }

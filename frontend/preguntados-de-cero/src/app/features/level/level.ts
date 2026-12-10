@@ -3,11 +3,12 @@ import { LevelSheetContainer } from './components/level-sheet-container/level-sh
 import LevelService from './services/level/level.service';
 import { LevelSelectorService } from './services/level-selector/level-selector.service';
 import { StateLoader } from '@/app/shared/components/state-loader/state-loader';
+import { LoadStateService} from '@/app/core/services/load-state/load-state.service';
 
 @Component({
   selector: 'app-level',
   imports: [LevelSheetContainer, StateLoader],
-  providers: [LevelService, LevelSelectorService],
+  providers: [LevelService, LevelSelectorService, LoadStateService],
   templateUrl: './level.html',
   styleUrl: './level.css'
 })
