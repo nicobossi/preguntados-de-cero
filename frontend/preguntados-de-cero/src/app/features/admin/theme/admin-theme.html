@@ -1,0 +1,40 @@
+<app-admin-form (submitted)="register()">
+  @if (step() === 1) {
+    <app-select-field
+      fieldId="theme-level"
+      label="Nivel"
+      placeholder="Seleccione el nivel"
+      [emptyText]="messages.noLevels"
+      [options]="levelOptions()"
+      [value]="levelId()"
+      (valueChange)="onLevelChange($event)" />
+  } @else {
+    <app-text-field
+      fieldId="theme-name"
+      label="Tematica"
+      placeholder="Ingrese la tematica."
+      [multiline]="true"
+      [rows]="3"
+      [maxLength]="nameMaxLength"
+      [value]="name()"
+      (valueChange)="onNameChange($event)" />
+
+    <app-text-field
+      fieldId="theme-description"
+      label="Descripcion"
+      placeholder="Ingrese la descripción de la tematica."
+      [multiline]="true"
+      [rows]="4"
+      [maxLength]="descriptionMaxLength"
+      [value]="description()"
+      (valueChange)="onDescriptionChange($event)" />
+  }
+
+  <app-step-nav
+    [canGoBack]="step() === 2"
+    [canGoForward]="step() === 1"
+    (back)="goToLevel()"
+    (forward)="goToDetails()" />
+
+  <app-pill-button actions label="Registrar" [disabled]="!canSubmit()" />
+</app-admin-form>

@@ -1,0 +1,32 @@
+/* --step-nav-gap se suma al gap de 10px entre elementos de app-admin-form */
+/* Ajustes del bloque de color de app-admin-form (ver sus variables en admin-form.css) */
+:host {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  --admin-hero-pt: 46px;
+  --admin-hero-pt-desktop: 74px;
+  --admin-hero-min-height: 425px;
+  --admin-hero-min-height-desktop: 475px;
+  --step-nav-gap: 38px;
+  --step-nav-gap-desktop: 46px;
+}
+
+/* 2° paso: hay dos campos, se sube el contenido y se acercan las flechas */
+:host(.is-details-step) {
+  --admin-hero-pt: 22px;
+  --admin-hero-pt-desktop: 40px;
+  --step-nav-gap: 4px;
+  --step-nav-gap-desktop: 12px;
+}
+
+app-step-nav {
+  margin-top: var(--step-nav-gap);
+}
+
+@media screen and (min-width: 768px) {
+  app-step-nav {
+    margin-top: var(--step-nav-gap-desktop);
+  }
+}
