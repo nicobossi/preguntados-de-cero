@@ -26,13 +26,22 @@ public class DifficultyControllerREST {
     }
 
     @GetMapping
-    public ResponseEntity<List<DifficultyWithThemesResponseDTO>> getAllNiveles() {
-
-        List<DifficultyWithThemesResponseDTO> niveles = getDifficultyService().allLevelsWithThemes().stream()
-                .map(DifficultyMapper.INSTANCE::modelToDtoWithThemes)
+    public ResponseEntity<List<DifficultyResponseDTO>> getAllDifficulties() {
+        List<DifficultyResponseDTO> niveles = getDifficultyService().getAllDifficulties().stream()
+                .map(DifficultyMapper.INSTANCE::modelToDto)
                 .toList();
 
         return ResponseEntity.ok(niveles);
+    }
+
+    @GetMapping("/with-themes")
+    public ResponseEntity<List<DifficultyWithThemesResponseDTO>> getAllDifficultiesWithThemes() {
+
+        List<DifficultyWithThemesResponseDTO> nivelesConTemas = getDifficultyService().getAllDifficulties().stream()
+                .map(DifficultyMapper.INSTANCE::modelToDtoWithThemes)
+                .toList();
+
+        return ResponseEntity.ok(nivelesConTemas);
     }
 
     @PostMapping("/add")

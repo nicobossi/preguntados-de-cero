@@ -1,17 +1,28 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
-import Difficulty from '@/app/shared/types/difficulty';
+import { LoadStateService } from '@/app/core/services/load-state/load-state.service';
+import { LevelSummary } from '@/app/shared/types/difficulty';
 import { environment } from '@/environments/environment';
 
-@Injectable({
-  providedIn: 'root'
-})
+@Injectable()
 export class LevelRegisterService {
   private httpClient = inject(HttpClient);
+  private loadService = inject(LoadStateService<LevelSummary>);
   private url = environment.apiBackendUrl + '/api/difficulty/add';
 
-  register(level: number): Observable<Pick<Difficulty, 'id' | 'level'>> {
-    return this.httpClient.post<Pick<Difficulty, 'id' | 'level'>>(this.url, { level });
+  register(
+    level: number,
+    onSuccess: () => void,
+    onError: (error: HttpErrorResponse) => void
+  ): void {
+    this.loadService.handleResponse(
+      () => this.httpClient.post<LevelSummary>(this.url, { level }),
+      onSuccess,
+      onError
+    );
+  }
+
+  get getIsLoading(): boolean {
+    return this.loadService.getIsLoading;
   }
 }

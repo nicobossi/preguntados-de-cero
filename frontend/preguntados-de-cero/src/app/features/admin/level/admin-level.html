@@ -1,15 +1,11 @@
-<form class="level-form" novalidate (submit)="register($event)">
-  <section class="level-form__hero">
-    <app-text-field
-      fieldId="level"
-      label="Nivel"
-      placeholder="Ingrese el nivel"
-      inputMode="numeric"
-      [value]="level()"
-      (valueChange)="onLevelChange($event)" />
-  </section>
+<app-admin-form (submitted)="register()">
+  <app-text-field
+    fieldId="level"
+    label="Nivel"
+    placeholder="Ingrese el nivel"
+    inputMode="numeric"
+    [value]="level()"
+    (valueChange)="onLevelChange($event)" />
 
-  <div class="level-form__actions">
-    <app-pill-button label="Registrar" [disabled]="!canSubmit()" />
-  </div>
-</form>
+  <app-pill-button actions label="Registrar" [disabled]="!canSubmit()" />
+</app-admin-form>

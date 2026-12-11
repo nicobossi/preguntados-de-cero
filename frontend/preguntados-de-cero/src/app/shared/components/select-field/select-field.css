@@ -1,0 +1,122 @@
+/* Misma estructura y medidas que app-text-field. La etiqueta hereda el color del contenedor. */
+:host {
+  display: flex;
+  flex-direction: column;
+}
+
+.label {
+  margin-bottom: 10px;
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+.select {
+  position: relative;
+  z-index: 20;
+}
+
+.select__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  height: 58px;
+  padding: 0 18px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  font: inherit;
+  font-size: 19px;
+  text-align: left;
+  color: #000;
+  background-color: #FFF;
+  cursor: pointer;
+  transition: box-shadow 0.2s ease;
+}
+
+.select__trigger:focus-visible {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8px 24px rgba(19, 65, 94, 0.16);
+}
+
+.select--open .select__trigger {
+  border-radius: 14px 14px 0 0;
+}
+
+.select__text {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.select__text--placeholder {
+  color: #8E8E93;
+}
+
+.select__arrow {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-left: auto;
+  color: #7A7A80;
+}
+
+.select__list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: 215px;
+  overflow-y: auto;
+  list-style: none;
+  border-radius: 0 0 14px 14px;
+  background-color: #FFF;
+  box-shadow: 0 12px 26px rgba(19, 65, 94, 0.18);
+  scrollbar-width: thin;
+  scrollbar-color: #828287 transparent;
+}
+
+.select__option,
+.select__empty {
+  display: flex;
+  align-items: center;
+  min-height: 43px;
+  padding: 0 18px;
+  font-size: 19px;
+  color: #000;
+}
+
+.select__option {
+  cursor: pointer;
+}
+
+.select__option--active {
+  background-color: var(--section-accent-soft, var(--admin-disabled-bg));
+}
+
+.select__empty {
+  font-size: 16px;
+  color: #8E8E93;
+}
+
+@media screen and (min-width: 768px) {
+  .label {
+    margin-bottom: 12px;
+    font-size: 17px;
+  }
+
+  .select__trigger {
+    height: 60px;
+    padding: 0 20px;
+    border-radius: 16px;
+  }
+
+  .select--open .select__trigger {
+    border-radius: 16px 16px 0 0;
+  }
+
+  .select__list {
+    border-radius: 0 0 16px 16px;
+  }
+}

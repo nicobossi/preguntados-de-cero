@@ -37,12 +37,12 @@ nav {
   cursor: not-allowed;
 }
 
-/* La pestaña activa se funde con el bloque lila de la pantalla */
+/* La pestaña activa se funde con el bloque de color de su seccion */
 .tab--active,
 .tab--active:hover {
   z-index: 2;
   color: #FFF;
-  background-color: var(--admin-lilac);
+  background-color: var(--section-accent, var(--admin-lilac));
   border-radius: var(--tab-radius) var(--tab-radius) 0 0;
 }
 
