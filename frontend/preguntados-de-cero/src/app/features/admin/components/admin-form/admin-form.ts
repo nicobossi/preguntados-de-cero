@@ -1,11 +1,12 @@
-import { Component, output } from '@angular/core';
+import { Component, input, output } from '@angular/core';
+import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 /**
  * Estructura comun de las pantallas de carga del panel:
  * bloque de color con forma de elipse (campos) + zona inferior (boton principal).
  *
  * Uso:
- *   <app-admin-form (submitted)="...">
+ *   <app-admin-form [form]="form" (submitted)="...">
  *     ...campos...                     -> bloque de color
  *     <app-pill-button actions ... />  -> zona inferior
  *   </app-admin-form>
@@ -15,15 +16,11 @@ import { Component, output } from '@angular/core';
  */
 @Component({
   selector: 'app-admin-form',
-  imports: [],
+  imports: [ReactiveFormsModule],
   templateUrl: './admin-form.html',
   styleUrl: './admin-form.css',
 })
 export class AdminForm {
+  form = input.required<FormGroup>();
   submitted = output();
-
-  protected onSubmit(event: Event) {
-    event.preventDefault();
-    this.submitted.emit();
-  }
 }

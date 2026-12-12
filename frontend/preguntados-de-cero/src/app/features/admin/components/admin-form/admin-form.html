@@ -1,4 +1,4 @@
-<form class="admin-form" novalidate (submit)="onSubmit($event)">
+<form class="admin-form" [formGroup]="form()" (ngSubmit)="submitted.emit()">
   <section class="admin-form__hero">
     <div class="admin-form__fields">
       <ng-content />

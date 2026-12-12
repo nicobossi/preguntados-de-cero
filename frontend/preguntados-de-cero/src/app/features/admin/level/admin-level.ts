@@ -1,12 +1,14 @@
-import { Component, computed, DestroyRef, effect, inject, signal } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { FormControl, FormGroup } from '@angular/forms';
 import { LoadStateService } from '@/app/core/services/load-state/load-state.service';
 import { ToastService } from '@/app/core/services/toast/toast.service';
-import { UnsavedChangesService } from '@/app/core/services/unsaved-changes/unsaved-changes.service';
 import { PillButton } from '@/app/shared/components/pill-button/pill-button';
 import { TextField } from '@/app/shared/components/text-field/text-field';
-import { isNaturalNumber } from '@/app/shared/utils/natural-number';
+import { naturalNumber } from '@/app/shared/utils/natural-number';
 import { registerErrorMessage } from '@/app/shared/utils/register-error-message';
+import { notBlank } from '@/app/shared/utils/validators';
 import { AdminForm } from '../components/admin-form/admin-form';
+import { trackDraft } from '../utils/track-draft';
 import { LEVEL_MESSAGES } from './level-messages';
 import { LevelRegisterService } from './services/level-register.service';
 
@@ -21,46 +23,35 @@ import { LevelRegisterService } from './services/level-register.service';
 export class AdminLevel {
   private levelRegister = inject(LevelRegisterService);
   private toast = inject(ToastService);
-  private unsavedChanges = inject(UnsavedChangesService);
 
-  protected level = signal('');
-  protected canSubmit = computed(
-    () => this.level().trim().length > 0 && !this.levelRegister.getIsLoading
-  );
+  protected form = new FormGroup({
+    level: new FormControl('', { nonNullable: true, validators: [notBlank, naturalNumber] }),
+  });
 
   constructor() {
-    effect(() => {
-      if (this.level().trim().length > 0) {
-        this.unsavedChanges.warnWith(LEVEL_MESSAGES.unsaved);
-      } else {
-        this.unsavedChanges.clear();
-      }
-    });
-
-    inject(DestroyRef).onDestroy(() => {
-      this.unsavedChanges.clear();
-      this.toast.dismiss();
-    });
+    trackDraft(this.form, () => this.hasDraft, LEVEL_MESSAGES.unsaved);
   }
 
-  protected onLevelChange(value: string) {
-    this.level.set(value);
-    this.toast.dismiss();
+  private get hasDraft(): boolean {
+    return !this.form.controls.level.hasError('blank');
+  }
+
+  protected get canSubmit(): boolean {
+    return this.hasDraft && !this.levelRegister.getIsLoading;
   }
 
   protected register() {
-    const value = this.level().trim();
-    if (!this.canSubmit()) return;
+    if (!this.canSubmit) return;
 
-    if (!isNaturalNumber(value)) {
+    if (this.form.invalid) {
       this.toast.error(LEVEL_MESSAGES.invalid);
       return;
     }
 
     this.levelRegister.register(
-      Number(value),
+      Number(this.form.controls.level.value.trim()),
       () => {
-        this.level.set('');
+        this.form.reset();
         this.toast.success(LEVEL_MESSAGES.registered);
       },
       (error) => this.toast.error(registerErrorMessage(error.status, LEVEL_MESSAGES))

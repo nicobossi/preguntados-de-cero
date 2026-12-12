@@ -1,93 +1,54 @@
-import { Component, computed, ElementRef, inject, input, model, signal } from '@angular/core';
+import { Component, ElementRef, input, viewChild } from '@angular/core';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
 
 export interface SelectOption<T> {
   value: T;
   label: string;
 }
 
-/** Desplegable con el mismo look que app-text-field (el <select> nativo no se puede estilar). */
+/**
+ * Desplegable con el mismo look que app-text-field (la lista de un <select> nativo no se puede estilar).
+ * <details> resuelve abrir/cerrar y los radios resuelven la seleccion con teclado.
+ */
 @Component({
   selector: 'app-select-field',
-  imports: [],
+  imports: [ReactiveFormsModule],
   templateUrl: './select-field.html',
-  styleUrl: './select-field.css',
+  styleUrls: ['../../styles/field.css', './select-field.css'],
   host: {
     '(document:click)': 'onDocumentClick($event)',
     '(document:keydown.escape)': 'close()',
   },
 })
 export class SelectField<T> {
-  private host = inject<ElementRef<HTMLElement>>(ElementRef);
-
+  control = input.required<FormControl<T | null>>();
   fieldId = input.required<string>();
   label = input.required<string>();
+  options = input.required<SelectOption<T>[]>();
   placeholder = input('Seleccione una opcion');
   emptyText = input('No hay opciones disponibles');
-  options = input.required<SelectOption<T>[]>();
-  value = model<T | null>(null);
 
-  protected isOpen = signal(false);
-  /** Opcion resaltada con el teclado / mouse mientras la lista esta abierta. */
-  protected activeIndex = signal(-1);
+  private details = viewChild.required<ElementRef<HTMLDetailsElement>>('details');
+  private trigger = viewChild.required<ElementRef<HTMLElement>>('trigger');
 
-  protected selectedLabel = computed(
-    () => this.options().find((option) => option.value === this.value())?.label ?? null
-  );
-
-  protected toggle() {
-    if (this.isOpen()) {
-      this.close();
-    } else {
-      this.open();
-    }
-  }
-
-  protected select(option: SelectOption<T>) {
-    this.value.set(option.value);
-    this.close();
-  }
-
-  protected onTriggerKeydown(event: KeyboardEvent) {
-    const last = this.options().length - 1;
-
-    switch (event.key) {
-      case 'ArrowDown':
-        event.preventDefault();
-        this.isOpen() ? this.activeIndex.update((i) => Math.min(i + 1, last)) : this.open();
-        break;
-      case 'ArrowUp':
-        event.preventDefault();
-        this.activeIndex.update((i) => Math.max(i - 1, 0));
-        break;
-      case 'Enter':
-      case ' ': {
-        const active = this.options()[this.activeIndex()];
-        if (this.isOpen() && active) {
-          event.preventDefault();
-          this.select(active);
-        }
-        break;
-      }
-    }
-  }
-
-  protected optionId(index: number) {
-    return `${this.fieldId()}-option-${index}`;
+  protected get selectedLabel(): string | undefined {
+    return this.options().find((option) => option.value === this.control().value)?.label;
   }
 
   protected onDocumentClick(event: MouseEvent) {
-    if (!this.host.nativeElement.contains(event.target as Node)) {
+    // detail es 0 en los clicks que generan las flechas sobre un radio: la lista sigue abierta
+    if (event.detail > 0 && !this.trigger().nativeElement.contains(event.target as Node)) {
       this.close();
     }
   }
 
-  close() {
-    this.isOpen.set(false);
+  protected confirm(event: Event) {
+    event.preventDefault();
+    this.close();
+    this.trigger().nativeElement.focus();
   }
 
-  private open() {
-    const selected = this.options().findIndex((option) => option.value === this.value());
-    this.activeIndex.set(Math.max(selected, 0));
-    this.isOpen.set(true);
+  protected close() {
+    this.details().nativeElement.open = false;
   }
 }

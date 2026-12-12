@@ -1,11 +1,10 @@
-<app-admin-form (submitted)="register()">
+<app-admin-form [form]="form" (submitted)="register()">
   <app-text-field
     fieldId="level"
     label="Nivel"
     placeholder="Ingrese el nivel"
     inputMode="numeric"
-    [value]="level()"
-    (valueChange)="onLevelChange($event)" />
+    [control]="form.controls.level" />
 
-  <app-pill-button actions label="Registrar" [disabled]="!canSubmit()" />
+  <app-pill-button actions label="Registrar" [disabled]="!canSubmit" />
 </app-admin-form>

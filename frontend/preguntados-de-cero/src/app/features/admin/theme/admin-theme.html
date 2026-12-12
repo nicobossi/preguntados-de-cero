@@ -1,14 +1,5 @@
-<app-admin-form (submitted)="register()">
-  @if (step() === 1) {
-    <app-select-field
-      fieldId="theme-level"
-      label="Nivel"
-      placeholder="Seleccione el nivel"
-      [emptyText]="messages.noLevels"
-      [options]="levelOptions()"
-      [value]="levelId()"
-      (valueChange)="onLevelChange($event)" />
-  } @else {
+<app-admin-form [form]="form" (submitted)="register()">
+  @if (isDetailsStep()) {
     <app-text-field
       fieldId="theme-name"
       label="Tematica"
@@ -16,8 +7,7 @@
       [multiline]="true"
       [rows]="3"
       [maxLength]="nameMaxLength"
-      [value]="name()"
-      (valueChange)="onNameChange($event)" />
+      [control]="form.controls.name" />
 
     <app-text-field
       fieldId="theme-description"
@@ -26,15 +16,22 @@
       [multiline]="true"
       [rows]="4"
       [maxLength]="descriptionMaxLength"
-      [value]="description()"
-      (valueChange)="onDescriptionChange($event)" />
+      [control]="form.controls.description" />
+  } @else {
+    <app-select-field
+      fieldId="theme-level"
+      label="Nivel"
+      placeholder="Seleccione el nivel"
+      [emptyText]="messages.noLevels"
+      [options]="levelOptions()"
+      [control]="form.controls.levelId" />
   }
 
   <app-step-nav
-    [canGoBack]="step() === 2"
-    [canGoForward]="step() === 1"
+    [canGoBack]="isDetailsStep()"
+    [canGoForward]="!isDetailsStep()"
     (back)="goToLevel()"
     (forward)="goToDetails()" />
 
-  <app-pill-button actions label="Registrar" [disabled]="!canSubmit()" />
+  <app-pill-button actions label="Registrar" [disabled]="!canSubmit" />
 </app-admin-form>

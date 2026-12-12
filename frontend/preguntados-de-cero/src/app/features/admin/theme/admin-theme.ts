@@ -1,132 +1,101 @@
-import { Component, computed, DestroyRef, effect, inject, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { LoadStateService } from '@/app/core/services/load-state/load-state.service';
 import { ToastService } from '@/app/core/services/toast/toast.service';
-import { UnsavedChangesService } from '@/app/core/services/unsaved-changes/unsaved-changes.service';
 import { PillButton } from '@/app/shared/components/pill-button/pill-button';
 import { SelectField, SelectOption } from '@/app/shared/components/select-field/select-field';
 import { StepNav } from '@/app/shared/components/step-nav/step-nav';
 import { TextField } from '@/app/shared/components/text-field/text-field';
-import { LevelSummary } from '@/app/shared/types/difficulty';
 import { registerErrorMessage } from '@/app/shared/utils/register-error-message';
 import {
-  isValidThemeName,
   THEME_DESCRIPTION_MAX_LENGTH,
   THEME_NAME_MAX_LENGTH,
+  themeName,
 } from '@/app/shared/utils/theme-name';
+import { notBlank } from '@/app/shared/utils/validators';
 import { AdminForm } from '../components/admin-form/admin-form';
 import { AdminLevelsService } from '../services/admin-levels.service';
+import { trackDraft } from '../utils/track-draft';
 import { ThemeRegisterService } from './services/theme-register.service';
 import { THEME_MESSAGES } from './theme-messages';
-
-type Step = 1 | 2;
 
 @Component({
   selector: 'app-admin-theme',
   imports: [AdminForm, SelectField, TextField, StepNav, PillButton],
   providers: [AdminLevelsService, ThemeRegisterService, LoadStateService],
-  host: { class: 'accent-blue', '[class.is-details-step]': 'step() === 2' },
+  host: { class: 'accent-blue', '[class.is-details-step]': 'isDetailsStep()' },
   templateUrl: './admin-theme.html',
   styleUrl: './admin-theme.css',
 })
 export class AdminTheme {
   private themeRegister = inject(ThemeRegisterService);
   private toast = inject(ToastService);
-  private unsavedChanges = inject(UnsavedChangesService);
 
   protected readonly messages = THEME_MESSAGES;
   protected readonly nameMaxLength = THEME_NAME_MAX_LENGTH;
   protected readonly descriptionMaxLength = THEME_DESCRIPTION_MAX_LENGTH;
 
-  protected step = signal<Step>(1);
-  protected levelId = signal<number | null>(null);
-  protected name = signal('');
-  protected description = signal('');
-
-  private levels = signal<LevelSummary[]>([]);
-  protected levelOptions = computed<SelectOption<number>[]>(() =>
-    this.levels().map(({ id, level }) => ({ value: id, label: String(level) }))
-  );
-
-  /** Valores sin trim: un campo con solo espacios igual habilita "Registrar" para poder avisar el error. */
-  private hasDraft = computed(() => this.name().length > 0 || this.description().length > 0);
-  protected canSubmit = computed(
-    () =>
-      this.step() === 2 &&
-      this.name().length > 0 &&
-      this.description().length > 0 &&
-      !this.themeRegister.getIsLoading
-  );
+  protected form = new FormGroup({
+    levelId: new FormControl<number | null>(null, Validators.required),
+    name: new FormControl('', { nonNullable: true, validators: [notBlank, themeName] }),
+    description: new FormControl('', { nonNullable: true, validators: notBlank }),
+  });
+  protected isDetailsStep = signal(false);
+  protected levelOptions = signal<SelectOption<number>[]>([]);
 
   constructor() {
-    inject(AdminLevelsService).getAll((levels) => this.levels.set(levels));
-
-    effect(() => {
-      if (this.hasDraft()) {
-        this.unsavedChanges.warnWith(THEME_MESSAGES.unsaved);
-      } else {
-        this.unsavedChanges.clear();
-      }
-    });
-
-    inject(DestroyRef).onDestroy(() => {
-      this.unsavedChanges.clear();
-      this.toast.dismiss();
-    });
+    inject(AdminLevelsService).getAll((levels) =>
+      this.levelOptions.set(levels.map(({ id, level }) => ({ value: id, label: String(level) })))
+    );
+    trackDraft(this.form, () => this.hasDraft, THEME_MESSAGES.unsaved);
   }
 
-  protected onLevelChange(levelId: number | null) {
-    this.levelId.set(levelId);
-    this.toast.dismiss();
+  /** Valores sin trim: un campo con solo espacios igual habilita "Registrar" para poder avisar el error. */
+  private get hasDraft(): boolean {
+    const { name, description } = this.form.getRawValue();
+    return !!(name || description);
   }
 
-  protected onNameChange(value: string) {
-    this.name.set(value);
-    this.toast.dismiss();
-  }
-
-  protected onDescriptionChange(value: string) {
-    this.description.set(value);
-    this.toast.dismiss();
+  protected get canSubmit(): boolean {
+    const { name, description } = this.form.getRawValue();
+    return this.isDetailsStep() && !!name && !!description && !this.themeRegister.getIsLoading;
   }
 
   protected goToDetails() {
-    if (this.levelId() === null) {
+    if (this.form.controls.levelId.invalid) {
       this.toast.error(THEME_MESSAGES.levelRequired);
       return;
     }
     this.toast.dismiss();
-    this.step.set(2);
+    this.isDetailsStep.set(true);
   }
 
-  /** Los valores del 2° paso quedan en las signals, asi que se conservan al volver. */
+  /** Los valores del 2° paso quedan en el form, asi que se conservan al volver. */
   protected goToLevel() {
     this.toast.dismiss();
-    this.step.set(1);
+    this.isDetailsStep.set(false);
   }
 
   protected register() {
-    const levelId = this.levelId();
-    if (!this.canSubmit() || levelId === null) return;
+    const { levelId, name, description } = this.form.getRawValue();
+    const controls = this.form.controls;
+    if (!this.canSubmit || levelId === null) return;
 
-    const name = this.name().trim();
-    const description = this.description().trim();
-
-    if (!name || !description) {
+    if (controls.name.hasError('blank') || controls.description.hasError('blank')) {
       this.toast.error(THEME_MESSAGES.blank);
       return;
     }
 
-    if (!isValidThemeName(name)) {
+    if (controls.name.invalid) {
       this.toast.error(THEME_MESSAGES.invalid);
       return;
     }
 
     this.themeRegister.register(
       levelId,
-      { name, description },
+      { name: name.trim(), description: description.trim() },
       () => {
-        this.name.set('');
-        this.description.set('');
+        this.form.reset({ levelId });
         this.toast.success(THEME_MESSAGES.registered);
       },
       (error) => this.toast.error(registerErrorMessage(error.status, THEME_MESSAGES))

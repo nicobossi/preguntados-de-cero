@@ -1,25 +1,21 @@
-<label [attr.for]="fieldId()">{{ label() }}</label>
+<label class="label" [attr.for]="fieldId()">{{ label() }}</label>
 @if (multiline()) {
   <textarea
-    class="field field--multiline"
+    class="field field--multiline field-scroll"
     autocomplete="off"
     [id]="fieldId()"
-    [name]="fieldId()"
     [rows]="rows()"
     [attr.maxlength]="maxLength()"
     [placeholder]="placeholder()"
-    [value]="value()"
-    (input)="onInput($event)"></textarea>
+    [formControl]="control()"></textarea>
 } @else {
   <input
     class="field"
     type="text"
     autocomplete="off"
     [id]="fieldId()"
-    [name]="fieldId()"
     [attr.inputmode]="inputMode()"
     [attr.maxlength]="maxLength()"
     [placeholder]="placeholder()"
-    [value]="value()"
-    (input)="onInput($event)" />
+    [formControl]="control()" />
 }
