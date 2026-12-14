@@ -29,7 +29,7 @@ public class DifficultyServiceImpl implements DifficultyService {
     }
 
     @Override
-    public List<Difficulty> allLevelsWithThemes() {
+    public List<Difficulty> getAllDifficulties() {
         return getDifficultyDao().findAllByOrderByLevel();
     }
 

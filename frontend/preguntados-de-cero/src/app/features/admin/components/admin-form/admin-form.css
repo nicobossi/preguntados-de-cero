@@ -1,0 +1,71 @@
+/*
+ * Variables que puede redefinir cada pantalla (en su :host):
+ *   --admin-hero-pt / --admin-hero-pt-desktop                  espacio sobre los campos
+ *   --admin-hero-min-height / --admin-hero-min-height-desktop  alto minimo del bloque
+ *   --admin-fields-gap                                         separacion entre campos
+ */
+:host {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.admin-form {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+/* Mobile first: bloque de color con la base en forma de elipse */
+.admin-form__hero {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  min-height: var(--admin-hero-min-height, clamp(320px, 58dvh, 425px));
+  padding-top: var(--admin-hero-pt, clamp(48px, 15dvh, 106px));
+  padding-bottom: 32px;
+  color: #FFF;
+  background-color: var(--section-accent, var(--admin-lilac));
+  border-radius: 0 0 145px 145px / 0 0 130px 130px;
+  transition: padding-top 0.18s ease;
+}
+
+.admin-form__fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--admin-fields-gap, 10px);
+  width: 296px;
+  max-width: 85%;
+}
+
+.admin-form__actions {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  padding: 8px 16px;
+}
+
+.admin-form__action {
+  width: 296px;
+  max-width: 85%;
+}
+
+@media screen and (min-width: 768px) {
+  .admin-form__hero {
+    min-height: var(--admin-hero-min-height-desktop, 430px);
+    padding-top: var(--admin-hero-pt-desktop, 108px);
+    border-radius: 0 0 260px 260px / 0 0 150px 150px;
+  }
+
+  .admin-form__fields {
+    width: 420px;
+    max-width: 86%;
+  }
+
+  .admin-form__action {
+    width: 340px;
+    max-width: 90%;
+  }
+}

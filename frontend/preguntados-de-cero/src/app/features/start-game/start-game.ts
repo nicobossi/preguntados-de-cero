@@ -6,15 +6,12 @@ import { OptionListContainer } from "./components/option-list-container/option-l
 import { GameService } from './services/game.service';
 import { OptionService } from './services/option.service';
 import { StateLoader } from "@/app/shared/components/state-loader/state-loader";
+import {LoadStateService} from '@/app/core/services/load-state/load-state.service';
 
 @Component({
   selector: 'app-start-game',
   imports: [QuestionContainer, OptionListContainer, StateLoader],
-  providers: [
-    QuestionService,
-    GameService,
-    OptionService
-  ],
+  providers: [QuestionService, GameService, OptionService, LoadStateService],
   templateUrl: './start-game.html',
   styleUrl: './start-game.css',
 })

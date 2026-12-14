@@ -38,14 +38,23 @@ public class ThemeServiceImpl implements ThemeService {
     @Override
     public Theme saveTheme(Theme theme, Long difficultyId) {
         Difficulty difficulty = difficultyWithId(difficultyId);
+
+        if (repeatedThemeInDifficulty(theme, difficultyId)){
+            throw new ThemeNameRepeatException(themeNameRepeatMessage(theme));
+        }
+
         difficulty.addTheme(theme);
 
         try {
             return getThemeDao().saveAndFlush(theme);
         }
-        catch(DataIntegrityViolationException e) {
+        catch (DataIntegrityViolationException e) {
             throw new ThemeNameRepeatException(themeNameRepeatMessage(theme));
         }
+    }
+
+    private boolean repeatedThemeInDifficulty(Theme theme, Long difficultyId) {
+        return getThemeDao().existsByNameIgnoreCaseAndDifficulty_Id(theme.getName(), difficultyId);
     }
 
     private Difficulty difficultyWithId(Long difficultyId) {

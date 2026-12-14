@@ -37,6 +37,10 @@
   --admin-text-on-dark: #E5E1F0;
   --admin-error: #E55353;
   --admin-success: #6DD47E;
+  --admin-blue: #4CA3D4;
+  --admin-blue-hover: #3E94C5;
+  --admin-blue-disabled: #AED6EC;
+  --admin-blue-soft: #B8DCF0;
   --app-font: Inter;
 }
 
@@ -53,3 +57,24 @@ body {
 
 /*EBC554*/
 /*4662DE*/
+
+/*
+ * Paletas de las secciones del panel de administracion.
+ * Cada seccion (pestaña del navbar y pantalla) aplica una clase y los componentes
+ * compartidos (navbar, admin-form, pill-button, select-field, step-nav) leen estas variables.
+ */
+.accent-lilac {
+  --section-accent: var(--admin-lilac);
+  --section-accent-hover: var(--admin-lilac-hover);
+  --section-accent-soft: var(--admin-disabled-bg);
+  --section-accent-disabled-bg: var(--admin-disabled-bg);
+  --section-accent-disabled-text: var(--admin-disabled-text);
+}
+
+.accent-blue {
+  --section-accent: var(--admin-blue);
+  --section-accent-hover: var(--admin-blue-hover);
+  --section-accent-soft: var(--admin-blue-soft);
+  --section-accent-disabled-bg: var(--admin-blue-disabled);
+  --section-accent-disabled-text: #FFF;
+}

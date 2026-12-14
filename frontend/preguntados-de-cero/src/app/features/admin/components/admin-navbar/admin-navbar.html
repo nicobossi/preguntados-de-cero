@@ -5,6 +5,7 @@
     } @else {
       <a
         class="tab"
+        [class]="section.accent"
         [routerLink]="section.path"
         routerLinkActive="tab--active"
         ariaCurrentWhenActive="page">
