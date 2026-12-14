@@ -11,13 +11,13 @@ button {
   font: inherit;
   font-size: 19px;
   color: #FFF;
-  background-color: var(--admin-lilac);
+  background-color: var(--section-accent, var(--admin-lilac));
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 button:hover:enabled {
-  background-color: var(--admin-lilac-hover);
+  background-color: var(--section-accent-hover, var(--admin-lilac-hover));
 }
 
 button:focus-visible {
@@ -26,8 +26,8 @@ button:focus-visible {
 }
 
 button:disabled {
-  color: var(--admin-disabled-text);
-  background-color: var(--admin-disabled-bg);
+  color: var(--section-accent-disabled-text, var(--admin-disabled-text));
+  background-color: var(--section-accent-disabled-bg, var(--admin-disabled-bg));
   cursor: not-allowed;
 }
 

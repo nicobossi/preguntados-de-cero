@@ -1,0 +1,88 @@
+.select {
+  position: relative;
+  z-index: 20;
+}
+
+.select__trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.select__trigger::-webkit-details-marker {
+  display: none;
+}
+
+.select[open] .select__trigger {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.select[open] .select__text {
+  visibility: hidden;
+}
+
+.select__text {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.select__text--placeholder {
+  color: #8E8E93;
+}
+
+.select__arrow {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-left: auto;
+  color: #7A7A80;
+}
+
+.select[open] .select__arrow {
+  transform: rotate(-90deg);
+}
+
+.select__list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: 215px;
+  border-radius: 0 0 var(--field-radius) var(--field-radius);
+  color: #000;
+  background-color: #FFF;
+  box-shadow: 0 12px 26px rgba(19, 65, 94, 0.18);
+}
+
+.select__option,
+.select__empty {
+  display: flex;
+  align-items: center;
+  min-height: 43px;
+  padding: 0 18px;
+  font-size: 19px;
+}
+
+.select__option {
+  cursor: pointer;
+}
+
+.select__option:hover,
+.select__option:has(:checked) {
+  background-color: var(--section-accent-soft, var(--admin-disabled-bg));
+}
+
+/* El radio no se ve, pero sigue recibiendo el foco del teclado */
+.select__radio {
+  position: absolute;
+  opacity: 0;
+}
+
+.select__empty {
+  font-size: 16px;
+  color: #8E8E93;
+}

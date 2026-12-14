@@ -4,6 +4,7 @@ import { InitGame } from './features/init-game/init-game';
 import {Theme} from '@/app/features/theme/theme';
 import {
   ADMIN_LEVEL_URL,
+  ADMIN_THEME_URL,
   ADMIN_URL,
   END_GAME_URL,
   HOME_URL,
@@ -22,6 +23,7 @@ import { ErrorServerPage } from './core/pages/error-server-page/error-server-pag
 import { Login } from './features/login/login';
 import { AdminLayout } from './features/admin/admin-layout';
 import { AdminLevel } from './features/admin/level/admin-level';
+import { AdminTheme } from './features/admin/theme/admin-theme';
 import { authGuard } from './core/services/auth/auth.guard';
 
 export const routes: Routes = [
@@ -63,7 +65,8 @@ export const routes: Routes = [
     canActivate: [authGuard],
     children: [
       { path: '', redirectTo: ADMIN_LEVEL_URL, pathMatch: 'full' },
-      { path: ADMIN_LEVEL_URL, component: AdminLevel }
+      { path: ADMIN_LEVEL_URL, component: AdminLevel },
+      { path: ADMIN_THEME_URL, component: AdminTheme }
     ]
   },
   {

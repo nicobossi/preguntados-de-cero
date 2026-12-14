@@ -9,7 +9,7 @@ import { environment} from '@/environments/environment';
 @Injectable()
 class LevelService {
 
-  private url : string = environment.apiBackendUrl + "/api/difficulty";
+  private url : string = environment.apiBackendUrl + "/api/difficulty/with-themes";
   private httpClient = inject(HttpClient);
   private loadService = inject(LoadStateService<Difficulty>);
   private levelSelectorService = inject(LevelSelectorService);

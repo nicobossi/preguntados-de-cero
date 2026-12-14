@@ -22,5 +22,7 @@ public abstract class IntegrationTest {
         registry.add("spring.datasource.password", container::getPassword);
         registry.add("spring.datasource.driver-class-name", () -> "org.postgresql.Driver");
         registry.add("jwt.secret", () -> "secret-key-secret-key-secret-key-secret-key=");
+        registry.add("admin.email", () -> "admin@hidronova.com");
+        registry.add("admin.password", () -> "1234");
     }
 }

@@ -3,11 +3,12 @@ import {ActivatedRoute} from '@angular/router';
 import { ThemeContainer } from './components/theme-container/theme-container';
 import { ThemeService } from './services/theme.service';
 import { StateLoader } from "@/app/shared/components/state-loader/state-loader";
+import {LoadStateService} from '@/app/core/services/load-state/load-state.service';
 
 @Component({
   selector: 'app-theme',
   imports: [ThemeContainer, StateLoader],
-  providers: [ThemeService],
+  providers: [ThemeService, LoadStateService],
   templateUrl: './theme.html',
   styleUrl: './theme.css',
 })

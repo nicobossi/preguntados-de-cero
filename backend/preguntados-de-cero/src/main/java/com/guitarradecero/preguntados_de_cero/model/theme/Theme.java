@@ -14,12 +14,15 @@ import static jakarta.persistence.GenerationType.AUTO;
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 
 @Entity
+@Table(uniqueConstraints = {
+        @UniqueConstraint(columnNames = {"name", "difficulty_id"})
+})
 public class Theme {
     @Id
     @GeneratedValue(strategy = AUTO)
     private Long id;
 
-    @Column(unique = true)
+    /*@Column(unique = true)*/
     private String name;
 
     @Column(columnDefinition = "TEXT")
