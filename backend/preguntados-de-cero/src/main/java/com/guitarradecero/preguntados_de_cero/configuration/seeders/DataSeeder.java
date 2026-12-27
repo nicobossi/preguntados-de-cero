@@ -29,185 +29,38 @@ public class DataSeeder implements CommandLineRunner {
     @Override
     public void run(String... args) throws Exception {
 
-        // niveles (dificultad)
-        Difficulty persistedDifficulty1 = difficultyService.save(new Difficulty(1));
-        Difficulty persistedDifficulty2 = difficultyService.save(new Difficulty(2));
-        Difficulty persistedDifficulty3 = difficultyService.save(new Difficulty(3));
-        //id de los niveles de dif
-        Long idDifficulty1 = persistedDifficulty1.getId();
-        Long idDifficulty2 = persistedDifficulty2.getId();
-        Long idDifficulty3 = persistedDifficulty3.getId();
+        // Difficulties ids
+        List<Long> difficultiesIds = List.of(
+                difficultyService.save(new Difficulty(1)).getId(),
+                difficultyService.save(new Difficulty(2)).getId(),
+                difficultyService.save(new Difficulty(3)).getId()
+        );
 
-        //####################################################################
+        // Themes ids
+        List<String> themeNamesDifficulty1 = List.of("Tema A1", "Tema B1", "Tema C1", "Tema D1", "Tema E1", "Tema F1");
+        List<String> themeNamesDifficulty2 = List.of("Tema A2", "Tema B2", "Tema C2", "Tema D2", "Tema E2", "Tema F2");
+        List<String> themeNamesDifficulty3 = List.of("Tema A3", "Tema B3", "Tema C3", "Tema D3", "Tema E3", "Tema F3");
+        List<Long> themesIds = new ArrayList<>();
+        themesIds.addAll(persistThemesInDifficultyAndGetThemesIds(themeNamesDifficulty1, difficultiesIds.get(0)));
+        themesIds.addAll(persistThemesInDifficultyAndGetThemesIds(themeNamesDifficulty2, difficultiesIds.get(1)));
+        themesIds.addAll(persistThemesInDifficultyAndGetThemesIds(themeNamesDifficulty3, difficultiesIds.get(2)));
 
-        // temas (tematica)
-        // temas niv 1
-        Theme persistedThemeA1 = themeService.saveTheme(new Theme("Tema A1", randomThemeDescription()) , idDifficulty1);
-        Theme persistedThemeB1 = themeService.saveTheme(new Theme("Tema B1", randomThemeDescription()) , idDifficulty1);
-        Theme persistedThemeC1 = themeService.saveTheme(new Theme("Tema C1", randomThemeDescription()) , idDifficulty1);
-        Theme persistedThemeD1 = themeService.saveTheme(new Theme("Tema D1", randomThemeDescription()) , idDifficulty1);
-        Theme persistedThemeE1 = themeService.saveTheme(new Theme("Tema E1", randomThemeDescription()) , idDifficulty1);
-        Theme persistedThemeF1 = themeService.saveTheme(new Theme("Tema F1", randomThemeDescription()) , idDifficulty1);
-        // temas niv 2
-        Theme persistedThemeA2 = themeService.saveTheme(new Theme("Tema A2", randomThemeDescription()) , idDifficulty2);
-        Theme persistedThemeB2 = themeService.saveTheme(new Theme("Tema B2", randomThemeDescription()) , idDifficulty2);
-        Theme persistedThemeC2 = themeService.saveTheme(new Theme("Tema C2", randomThemeDescription()) , idDifficulty2);
-        Theme persistedThemeD2 = themeService.saveTheme(new Theme("Tema D2", randomThemeDescription()) , idDifficulty2);
-        Theme persistedThemeE2 = themeService.saveTheme(new Theme("Tema E2", randomThemeDescription()) , idDifficulty2);
-        Theme persistedThemeF2 = themeService.saveTheme(new Theme("Tema F2", randomThemeDescription()) , idDifficulty2);
-        // temas niv 3
-        Theme persistedThemeA3 = themeService.saveTheme(new Theme("Tema A3", randomThemeDescription()) , idDifficulty3);
-        Theme persistedThemeB3 = themeService.saveTheme(new Theme("Tema B3", randomThemeDescription()) , idDifficulty3);
-        Theme persistedThemeC3 = themeService.saveTheme(new Theme("Tema C3", randomThemeDescription()) , idDifficulty3);
-        Theme persistedThemeD3 = themeService.saveTheme(new Theme("Tema D3", randomThemeDescription()) , idDifficulty3);
-        Theme persistedThemeE3 = themeService.saveTheme(new Theme("Tema E3", randomThemeDescription()) , idDifficulty3);
-        Theme persistedThemeF3 = themeService.saveTheme(new Theme("Tema F3", randomThemeDescription()) , idDifficulty3);
-        //ids de los temas por nivel
-        // niv 1
-        Long idThemeA1 = persistedThemeA1.getId();
-        Long idThemeB1 = persistedThemeB1.getId();
-        Long idThemeC1 = persistedThemeC1.getId();
-        Long idThemeD1 = persistedThemeD1.getId();
-        Long idThemeE1 = persistedThemeE1.getId();
-        Long idThemeF1 = persistedThemeF1.getId();
-        // niv 2
-        Long idThemeA2 = persistedThemeA2.getId();
-        Long idThemeB2 = persistedThemeB2.getId();
-        Long idThemeC2 = persistedThemeC2.getId();
-        Long idThemeD2 = persistedThemeD2.getId();
-        Long idThemeE2 = persistedThemeE2.getId();
-        Long idThemeF2 = persistedThemeF2.getId();
-        // niv 3
-        Long idThemeA3 = persistedThemeA3.getId();
-        Long idThemeB3 = persistedThemeB3.getId();
-        Long idThemeC3 = persistedThemeC3.getId();
-        Long idThemeD3 = persistedThemeD3.getId();
-        Long idThemeE3 = persistedThemeE3.getId();
-        Long idThemeF3 = persistedThemeF3.getId();
+        // Questions
+        persistsRandomQuestionsInThemes(themesIds);
 
-        //####################################################################
-
-        // preguntas
-        // para el tema A1
-        questionService.add(new Question(randomQuestionText()), idThemeA1, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeA1, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeA1, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeA1, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeA1, randomOptionList());
-        // para el tema A2
-        questionService.add(new Question(randomQuestionText()), idThemeA2, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeA2, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeA2, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeA2, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeA2, randomOptionList());
-        // para el tema A3
-        questionService.add(new Question(randomQuestionText()), idThemeA3, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeA3, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeA3, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeA3, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeA3, randomOptionList());
-
-        // para el tema B1
-        questionService.add(new Question(randomQuestionText()), idThemeB1, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeB1, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeB1, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeB1, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeB1, randomOptionList());
-        // para el tema B2
-        questionService.add(new Question(randomQuestionText()), idThemeB2, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeB2, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeB2, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeB2, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeB2, randomOptionList());
-        // para el tema B3
-        questionService.add(new Question(randomQuestionText()), idThemeB3, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeB3, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeB3, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeB3, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeB3, randomOptionList());
-
-        // para el tema C1
-        questionService.add(new Question(randomQuestionText()), idThemeC1, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeC1, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeC1, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeC1, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeC1, randomOptionList());
-        // para el tema C2
-        questionService.add(new Question(randomQuestionText()), idThemeC2, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeC2, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeC2, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeC2, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeC2, randomOptionList());
-        // para el tema C3
-        questionService.add(new Question(randomQuestionText()), idThemeC3, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeC3, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeC3, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeC3, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeC3, randomOptionList());
-
-        // para el tema D1
-        questionService.add(new Question(randomQuestionText()), idThemeD1, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeD1, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeD1, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeD1, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeD1, randomOptionList());
-        // para el tema D2
-        questionService.add(new Question(randomQuestionText()), idThemeD2, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeD2, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeD2, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeD2, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeD2, randomOptionList());
-        // para el tema D3
-        questionService.add(new Question(randomQuestionText()), idThemeD3, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeD3, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeD3, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeD3, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeD3, randomOptionList());
-
-        // para el tema E1
-        questionService.add(new Question(randomQuestionText()), idThemeE1, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeE1, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeE1, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeE1, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeE1, randomOptionList());
-        // para el tema E2
-        questionService.add(new Question(randomQuestionText()), idThemeE2, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeE2, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeE2, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeE2, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeE2, randomOptionList());
-        // para el tema E3
-        questionService.add(new Question(randomQuestionText()), idThemeE3, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeE3, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeE3, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeE3, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeE3, randomOptionList());
-
-        // para el tema F1
-        questionService.add(new Question(randomQuestionText()), idThemeF1, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeF1, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeF1, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeF1, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeF1, randomOptionList());
-        // para el tema F2
-        questionService.add(new Question(randomQuestionText()), idThemeF2, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeF2, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeF2, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeF2, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeF2, randomOptionList());
-        // para el tema F3
-        questionService.add(new Question(randomQuestionText()), idThemeF3, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeF3, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeF3, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeF3, randomOptionList());
-        questionService.add(new Question(randomQuestionText()), idThemeF3, randomOptionList());
-
-        System.out.println("DATA SEEDER FINALIZO SU TRABAJO");
+        System.out.println("DATA SEEDER WORK: DONE");
     }
 
     //####################################################################
 
     // auxs
+
+    private List<Long> persistThemesInDifficultyAndGetThemesIds(List<String> themesNames, Long difficultyId) {
+        List<Long> themesIds = new ArrayList<>();
+        themesNames.forEach(themeName -> themesIds.add((themeService.saveTheme(new Theme(themeName, randomThemeDescription()), difficultyId)).getId()));
+        return themesIds;
+    }
+
     private String randomThemeDescription(){
         int index = random.nextInt(5); // entre 0 y 4
 
@@ -238,6 +91,54 @@ public class DataSeeder implements CommandLineRunner {
         return loremImpsum[index];
     }
 
+    private void persistsRandomQuestionsInTheme(Long themeId){
+        List<Question> questions = randomQuestionList();
+        questions.forEach(question -> questionService.saveQuestion(question, themeId, randomOptionList()));
+    }
+
+    private void persistsRandomQuestionsInThemes(List<Long> themesIds){
+        themesIds.forEach(this::persistsRandomQuestionsInTheme);
+    }
+
+    private String randomQuestionTextNoRepeat(){
+        int index = random.nextInt(6); // entre 0 y 5
+
+        String[] loremImpsum =
+                {
+                        "¿Sed non elit tortor. Mauris ut eros id ex vulputate venenatis in sit amet arcu. Suspendisse nisi justo, facilisis ac ante et, sodales sagittis tellus?",
+                        "¿Curabitur tristique nibh eu diam finibus euismod. Nullam porta, ipsum et auctor condimentum, purus urna bibendum dolor, non mattis eros risus non est?",
+                        "¿Integer justo nunc, consequat quis placerat et, suscipit sagittis neque. Duis id imperdiet nulla. Phasellus suscipit commodo est et viverra porttitor?",
+                        "¿Suspendisse aliquam ut nulla nec finibus. Donec tristique turpis eu eros laoreet ultrices. Nullam vestibulum tincidunt justo. Curabitur viverra justo?",
+                        "¿Phasellus a nunc auctor, convallis mi et, blandit urna. Vestibulum non iaculis nulla. Vivamus enim purus, semper id semper sed, gravida eu massa quis?",
+                        "¿Aenean quis dignissim diam. Quisque ut nunc consectetur, fermentum sapien vitae, facilisis nulla. Pellentesque eleifend venenatis viverra. Aenean nam?"
+                };
+
+        return loremImpsum[index];
+    }
+
+    private List<Question> randomQuestionList(){
+        Set<Question> set = new HashSet<>();
+        addQuestionIf(set, randomQuestionTextNoRepeat());
+        addQuestionIf(set, randomQuestionTextNoRepeat());
+        addQuestionIf(set, randomQuestionTextNoRepeat());
+        addQuestionIf(set, randomQuestionTextNoRepeat());
+        addQuestionIf(set, randomQuestionTextNoRepeat());
+
+        return new ArrayList<>(set);
+    }
+
+    private void addQuestionIf(Set<Question> questionsSet, String questionText) {
+        if(questionsSet.stream().anyMatch(question -> question.getText().equals(questionText))){
+            addQuestionIf(questionsSet, randomQuestionTextNoRepeat());
+        } else {
+            questionsSet.add(createQuestionFor(questionText));
+        }
+    }
+
+    private Question createQuestionFor(String questionText) {
+        return new Question(questionText);
+    }
+
     private String randomAnswerOptionText(){
         int index = random.nextInt(5); // entre 0 y 4
 
@@ -255,17 +156,17 @@ public class DataSeeder implements CommandLineRunner {
 
     private List<Option> randomOptionList(){
         Set<Option> set = new HashSet<>();
-        agregarSi(set, randomAnswerOptionText(), false);
-        agregarSi(set, randomAnswerOptionText(), false);
-        agregarSi(set, randomAnswerOptionText(), false);
-        agregarSi(set, randomAnswerOptionText(), true);
+        addOptionIf(set, randomAnswerOptionText(), false);
+        addOptionIf(set, randomAnswerOptionText(), false);
+        addOptionIf(set, randomAnswerOptionText(), false);
+        addOptionIf(set, randomAnswerOptionText(), true);
 
         return new ArrayList<>(set);
     }
 
-    private void agregarSi(Set<Option> setOp, String op, boolean bool){ // peligrosa, es solo una prueba para no tener texto repetido pero puede llevar a stack overflow en el peor caso...
+    private void addOptionIf(Set<Option> setOp, String op, boolean bool){ // peligrosa, es solo una prueba para no tener texto repetido pero puede llevar a stack overflow en el peor caso...
         if(setOp.stream().anyMatch(option -> option.getText().equals(op))){
-            agregarSi(setOp, randomAnswerOptionText(), bool);
+            addOptionIf(setOp, randomAnswerOptionText(), bool);
         } else {
             setOp.add(createOptionFor(op, bool));
         }

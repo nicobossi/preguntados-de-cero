@@ -3,6 +3,7 @@ package com.guitarradecero.preguntados_de_cero.service.impl;
 import com.guitarradecero.preguntados_de_cero.dto.question.QuestionWithOptions;
 import com.guitarradecero.preguntados_de_cero.model.option.Option;
 import com.guitarradecero.preguntados_de_cero.model.question.Question;
+import com.guitarradecero.preguntados_de_cero.model.question.QuestionTextRepeatException;
 import com.guitarradecero.preguntados_de_cero.model.theme.Theme;
 import com.guitarradecero.preguntados_de_cero.persistence.sql.question.QuestionDAO;
 import com.guitarradecero.preguntados_de_cero.persistence.sql.theme.ThemeDAO;
@@ -10,6 +11,7 @@ import com.guitarradecero.preguntados_de_cero.service.QuestionService;
 import com.guitarradecero.preguntados_de_cero.service.exception.NotFoundException;
 import lombok.AccessLevel;
 import lombok.Getter;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -34,15 +36,36 @@ public class QuestionServiceImpl implements QuestionService {
     }
 
     @Override
-    public Question add(Question question, Long themeId, List<Option> options) {
-        Theme theme = getThemeDao().
-                findById(themeId).
-                    orElseThrow(() -> new NotFoundException("Theme not found with id: " + themeId));
+    public Question saveQuestion(Question question, Long themeId, List<Option> options) {
+        Theme persistedTheme = themeWithId(themeId);
 
-        question.addTheme(theme);
+        if (repeatedQuestionInTheme(question, themeId)) {
+            throw new QuestionTextRepeatException(repeatedQuestionMessage(question, persistedTheme));
+        }
+
+        question.addTheme(persistedTheme);
         question.verifyCandidatesOptions(options);
 
-        return getQuestionDao().save(question);
+        try {
+            return getQuestionDao().saveAndFlush(question);
+        } catch (DataIntegrityViolationException e) {
+            throw new QuestionTextRepeatException(repeatedQuestionMessage(question, persistedTheme));
+        }
+
+    }
+
+    private boolean repeatedQuestionInTheme(Question question, Long themeId) {
+        return getQuestionDao().existsByTextIgnoreCaseAndTheme_Id(question.getText(), themeId);
+    }
+
+    String repeatedQuestionMessage(Question question, Theme theme) {
+        return "Question: '" + question.getText() + "' already exists in Theme: '" + theme.getName() + "'" + " with Difficulty: " + theme.getDifficulty().getLevel();
+    }
+
+    private Theme themeWithId(Long themeId) {
+        return getThemeDao().
+                findById(themeId).
+                orElseThrow(() -> new NotFoundException("Theme not found with id: " + themeId));
     }
 
     void clearAll() {

@@ -44,6 +44,7 @@ public abstract class Option {
     }
 
     String repeatedStatementOptionMessage(Question question) {
-        return "La pregunta " + question.getId() + " ya tiene una opción con el enunciado " + getText();
+        /*return "La pregunta " + question.getId() + " ya tiene una opción con el enunciado " + getText();*/
+        return "La pregunta ya tiene una opción con el enunciado: '" + getText() + "'";
     }
 }

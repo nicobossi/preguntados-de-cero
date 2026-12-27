@@ -9,5 +9,5 @@ import java.util.List;
 public interface QuestionService {
 
     List<QuestionWithOptions> findQuestionsByTheme(Long themeId);
-    Question add(Question question, Long id, List<Option> options);
+    Question saveQuestion(Question question, Long themeId, List<Option> options);
 }

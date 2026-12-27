@@ -55,7 +55,7 @@ class QuestionServiceImplTest extends IntegrationTest {
 
         Question question = new Question("Pregunta");
 
-        Question persistQuestion = questionService.add(question, persistTheme.getId(), new ArrayList<>());
+        Question persistQuestion = questionService.saveQuestion(question, persistTheme.getId(), new ArrayList<>());
 
         assertNotNull(persistQuestion.getId());
     }
@@ -67,7 +67,7 @@ class QuestionServiceImplTest extends IntegrationTest {
 
         Question question = new Question("Pregunta");
 
-        assertThrows(NotFoundException.class, () -> questionService.add(question, 8L, new ArrayList<>()));
+        assertThrows(NotFoundException.class, () -> questionService.saveQuestion(question, 8L, new ArrayList<>()));
     }
 
     @Test
@@ -79,7 +79,7 @@ class QuestionServiceImplTest extends IntegrationTest {
 
         Question question = new Question("Pregunta");
 
-        questionService.add(question, persistTheme.getId(), new ArrayList<>());
+        questionService.saveQuestion(question, persistTheme.getId(), new ArrayList<>());
 
         List<QuestionWithOptions> questions = questionService.findQuestionsByTheme(persistTheme.getId());
 
@@ -99,7 +99,7 @@ class QuestionServiceImplTest extends IntegrationTest {
         options.add(new CorrectOption("a"));
         options.add(new CorrectOption("b"));
 
-        assertThrows(RepeatedCorrectOptionException.class, () -> questionService.add(question, persistTheme.getId(), options));
+        assertThrows(RepeatedCorrectOptionException.class, () -> questionService.saveQuestion(question, persistTheme.getId(), options));
     }
 
     @Test
@@ -115,7 +115,7 @@ class QuestionServiceImplTest extends IntegrationTest {
         options.add(new FailOption("a"));
         options.add(new CorrectOption("a"));
 
-        assertThrows(RepeatedStatementOptionException.class, () -> questionService.add(question, persistTheme.getId(), options));
+        assertThrows(RepeatedStatementOptionException.class, () -> questionService.saveQuestion(question, persistTheme.getId(), options));
     }
 
     @AfterEach

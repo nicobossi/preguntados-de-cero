@@ -40,7 +40,7 @@ public class QuestionControllerRest {
     public ResponseEntity<QuestionResponseDTO> postQuestion(@Valid @RequestBody QuestionRequestDTO questionDto, @PathVariable Long themeId) {
         Question question = QuestionMapper.INSTANCE.dtoToModel(questionDto);
         List<Option> options = questionDto.options().stream().map(OptionMapper.INSTANCE::dtoToModal).toList();
-        Question persistQuestion = getService().add(question, themeId, options);
+        Question persistQuestion = getService().saveQuestion(question, themeId, options);
         return ResponseEntity.ok(QuestionMapper.INSTANCE.modelToDto(persistQuestion));
     }
 }

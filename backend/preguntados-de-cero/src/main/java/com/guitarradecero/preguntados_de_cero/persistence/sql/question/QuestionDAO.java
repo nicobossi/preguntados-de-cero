@@ -11,4 +11,6 @@ import java.util.List;
 public interface QuestionDAO extends JpaRepository<Question, Long> {
 
     List<QuestionWithOptions> findByThemeId(Long themeId);
+
+    boolean existsByTextIgnoreCaseAndTheme_Id(String text, Long themeId);
 }
