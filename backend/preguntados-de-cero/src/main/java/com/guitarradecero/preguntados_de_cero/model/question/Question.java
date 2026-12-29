@@ -1,5 +1,7 @@
 package com.guitarradecero.preguntados_de_cero.model.question;
 
+import com.guitarradecero.preguntados_de_cero.model.option.InvalidOptionsAmountException;
+import com.guitarradecero.preguntados_de_cero.model.option.MissingCorrectOptionException;
 import com.guitarradecero.preguntados_de_cero.model.option.Option;
 import com.guitarradecero.preguntados_de_cero.model.theme.Theme;
 import jakarta.persistence.*;
@@ -47,9 +49,24 @@ public class Question {
         setTheme(theme);
     }
 
-    public void verifyCandidatesOptions(List<Option> options) {
+/*    public void verifyCandidatesOptions(List<Option> options) {
         options.forEach(this::addOption);
-    }
+    }*/
+
+    public void verifyCandidatesOptions(List<Option> options) {
+        int min = 2;
+        int max = 4;
+
+        if (options.size() < min || options.size() > max) {
+            throw new InvalidOptionsAmountException(invalidOptionsAmountExceptionMessage(min, max));
+        }
+
+        options.forEach(this::addOption);
+
+        if (!getHaveCorrectOption()) {
+            throw new MissingCorrectOptionException(missingCorrectOptionExceptionMessage());
+        }
+}
 
     public void addOption(Option option) {
         if(isCandidatedOption(option)) {
@@ -77,5 +94,13 @@ public class Question {
 
     String repeatedCorrectOptionMessage(Option option) {
         return "La opción " + option.getText() + " no puede ser la correcta porque la pregunta " + getText() + " ya tiene una opción correcta";
+    }
+
+    String invalidOptionsAmountExceptionMessage(int min, int max) {
+        return "La pregunta debe tener entre " + min + " y " + max + " opciones";
+    }
+
+    String missingCorrectOptionExceptionMessage() {
+        return "La pregunta debe tener una opción correcta";
     }
 }

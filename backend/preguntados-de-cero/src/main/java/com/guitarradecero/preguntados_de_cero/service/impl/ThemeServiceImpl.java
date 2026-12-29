@@ -11,6 +11,8 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -51,6 +53,11 @@ public class ThemeServiceImpl implements ThemeService {
         catch (DataIntegrityViolationException e) {
             throw new ThemeNameRepeatException(themeNameRepeatMessage(theme));
         }
+    }
+
+    @Override
+    public Page<Theme> searchThemes(Long difficultyId, String name, Pageable pageable) {
+        return getThemeDao().findThemesByDifficulty_IdAndNameContainingIgnoreCaseOrderByNameAsc(difficultyId, name, pageable);
     }
 
     private boolean repeatedThemeInDifficulty(Theme theme, Long difficultyId) {
