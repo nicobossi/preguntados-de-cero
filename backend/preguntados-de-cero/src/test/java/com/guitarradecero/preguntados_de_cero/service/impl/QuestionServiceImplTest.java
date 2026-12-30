@@ -8,7 +8,7 @@ import com.guitarradecero.preguntados_de_cero.model.option.FailOption;
 import com.guitarradecero.preguntados_de_cero.model.option.Option;
 import com.guitarradecero.preguntados_de_cero.model.option.RepeatedStatementOptionException;
 import com.guitarradecero.preguntados_de_cero.model.question.Question;
-import com.guitarradecero.preguntados_de_cero.model.question.RepeatedCorrectOptionException;
+import com.guitarradecero.preguntados_de_cero.model.option.RepeatedCorrectOptionException;
 import com.guitarradecero.preguntados_de_cero.model.theme.Theme;
 import com.guitarradecero.preguntados_de_cero.service.exception.NotFoundException;
 import org.junit.jupiter.api.AfterEach;

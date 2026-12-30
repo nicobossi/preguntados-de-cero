@@ -3,6 +3,7 @@ package com.guitarradecero.preguntados_de_cero.model.question;
 import com.guitarradecero.preguntados_de_cero.model.option.InvalidOptionsAmountException;
 import com.guitarradecero.preguntados_de_cero.model.option.MissingCorrectOptionException;
 import com.guitarradecero.preguntados_de_cero.model.option.Option;
+import com.guitarradecero.preguntados_de_cero.model.option.RepeatedCorrectOptionException;
 import com.guitarradecero.preguntados_de_cero.model.theme.Theme;
 import jakarta.persistence.*;
 import lombok.AccessLevel;

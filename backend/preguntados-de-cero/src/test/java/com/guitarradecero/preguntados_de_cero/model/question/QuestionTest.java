@@ -1,10 +1,7 @@
 package com.guitarradecero.preguntados_de_cero.model.question;
 
 import com.guitarradecero.preguntados_de_cero.model.ModelException;
-import com.guitarradecero.preguntados_de_cero.model.option.CorrectOption;
-import com.guitarradecero.preguntados_de_cero.model.option.FailOption;
-import com.guitarradecero.preguntados_de_cero.model.option.Option;
-import com.guitarradecero.preguntados_de_cero.model.option.RepeatedStatementOptionException;
+import com.guitarradecero.preguntados_de_cero.model.option.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
