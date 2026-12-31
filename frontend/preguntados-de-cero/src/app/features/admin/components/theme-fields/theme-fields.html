@@ -1,0 +1,19 @@
+<app-text-field
+  fieldId="theme-name"
+  label="Tematica"
+  placeholder="Ingrese la tematica."
+  [multiline]="true"
+  [rows]="3"
+  [maxLength]="nameMaxLength"
+  [control]="form().controls.name"
+/>
+
+<app-text-field
+  fieldId="theme-description"
+  label="Descripcion"
+  placeholder="Ingrese la descripción de la tematica."
+  [multiline]="true"
+  [rows]="4"
+  [maxLength]="descriptionMaxLength"
+  [control]="form().controls.description"
+/>

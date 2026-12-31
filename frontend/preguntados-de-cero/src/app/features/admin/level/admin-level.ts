@@ -29,7 +29,7 @@ export class AdminLevel {
   });
 
   constructor() {
-    trackDraft(this.form, () => this.hasDraft, LEVEL_MESSAGES.unsaved);
+    trackDraft(this.form, () => (this.hasDraft ? LEVEL_MESSAGES.unsaved : null));
   }
 
   private get hasDraft(): boolean {
@@ -54,7 +54,7 @@ export class AdminLevel {
         this.form.reset();
         this.toast.success(LEVEL_MESSAGES.registered);
       },
-      (error) => this.toast.error(registerErrorMessage(error.status, LEVEL_MESSAGES))
+      (error) => this.toast.error(registerErrorMessage(error.status, LEVEL_MESSAGES)),
     );
   }
 }

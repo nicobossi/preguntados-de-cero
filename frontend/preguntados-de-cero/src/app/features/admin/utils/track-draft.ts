@@ -4,11 +4,7 @@ import { AbstractControl } from '@angular/forms';
 import { ToastService } from '@/app/core/services/toast/toast.service';
 import { UnsavedChangesService } from '@/app/core/services/unsaved-changes/unsaved-changes.service';
 
-/**
- * Comportamiento comun de las pantallas de carga (llamar desde el constructor):
- * al editar se cierra el toast y, mientras haya datos sin registrar, se avisa antes de descartarlos.
- */
-export function trackDraft(form: AbstractControl, hasDraft: () => boolean, message: string) {
+export function trackDraft(form: AbstractControl, draftWarning: () => string | null) {
   const toast = inject(ToastService);
   const unsavedChanges = inject(UnsavedChangesService);
   const destroyRef = inject(DestroyRef);
@@ -16,8 +12,9 @@ export function trackDraft(form: AbstractControl, hasDraft: () => boolean, messa
   form.valueChanges.pipe(takeUntilDestroyed(destroyRef)).subscribe(() => {
     toast.dismiss();
 
-    if (hasDraft()) {
-      unsavedChanges.warnWith(message);
+    const warning = draftWarning();
+    if (warning) {
+      unsavedChanges.warnWith(warning);
     } else {
       unsavedChanges.clear();
     }
