@@ -20,11 +20,13 @@ nav {
   color: #000;
   text-decoration: none;
   user-select: none;
-  transition: background-color 0.18s ease, color 0.18s ease;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease;
 }
 
-.tab:not(.tab--disabled):hover {
-  background-color: #E7E7EB;
+.tab:hover {
+  background-color: #e7e7eb;
 }
 
 .tab:focus-visible {
@@ -32,16 +34,11 @@ nav {
   outline-offset: -4px;
 }
 
-.tab--disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
 /* La pestaña activa se funde con el bloque de color de su seccion */
 .tab--active,
 .tab--active:hover {
   z-index: 2;
-  color: #FFF;
+  color: #fff;
   background-color: var(--section-accent, var(--admin-lilac));
   border-radius: var(--tab-radius) var(--tab-radius) 0 0;
 }

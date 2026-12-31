@@ -1,0 +1,101 @@
+<app-admin-form [form]="form" [fill]="isFill" (submitted)="register()">
+  @switch (step()) {
+    @case (1) {
+      <app-select-field
+        fieldId="question-level"
+        label="Nivel"
+        placeholder="Seleccione el nivel"
+        [emptyText]="messages.noLevels"
+        [options]="levels.levelOptions()"
+        [control]="form.controls.levelId"
+      />
+    }
+
+    @case (2) {
+      @if (creatingTheme()) {
+        <app-theme-fields [form]="form.controls.newTheme" />
+
+        <div class="inline-actions">
+          <app-pill-button
+            type="button"
+            label="Agregar"
+            compact
+            [disabled]="!canAddTheme"
+            (click)="addTheme()"
+          />
+          <app-pill-button
+            type="button"
+            label="Cancelar"
+            compact
+            secondary
+            (click)="cancelThemeForm()"
+          />
+        </div>
+      } @else {
+        <app-theme-combobox
+          [levelId]="form.controls.levelId.value"
+          [query]="form.controls.themeQuery"
+          [selected]="form.controls.theme"
+        />
+
+        <button type="button" class="link-action" (click)="openThemeForm()">
+          + Nueva Tematica
+        </button>
+      }
+    }
+
+    @case (3) {
+      <app-text-field
+        fieldId="question"
+        label="Pregunta"
+        placeholder="Ingrese la Pregunta."
+        [multiline]="true"
+        [rows]="5"
+        [maxLength]="questionMaxLength"
+        [control]="form.controls.question"
+      />
+    }
+
+    @case (4) {
+      <div class="responses">
+        @for (response of responses.controls; track response; let i = $index) {
+          <app-response-field
+            [group]="response"
+            [index]="i"
+            [removable]="i >= minResponses"
+            (correctChange)="onCorrectChange(i, $event)"
+            (remove)="askRemoveResponse(i)"
+          />
+        }
+
+        @if (canAddResponse) {
+          <button type="button" class="link-action" (click)="addResponse()">
+            + Agregar respuesta
+          </button>
+        }
+      </div>
+    }
+  }
+
+  <app-step-nav
+    nav
+    [class.nav--hidden]="creatingTheme()"
+    [canGoBack]="step() > 1"
+    [canGoForward]="step() < 4"
+    (back)="goBack()"
+    (forward)="goForward()"
+  />
+
+  <app-pill-button actions label="Registrar" [disabled]="!canSubmit" />
+</app-admin-form>
+
+@if (pendingRemoval() !== null) {
+  <app-confirm-modal
+    title="¡Atención!"
+    message="¿Estas seguro que deseas quitar la respuesta?"
+    cancelLabel="Cancelar"
+    confirmLabel="Quitar"
+    (onCancel)="cancelRemoveResponse()"
+    (onConfirm)="removeResponse()"
+  />
+}

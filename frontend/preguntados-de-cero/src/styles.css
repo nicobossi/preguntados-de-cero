@@ -41,6 +41,10 @@
   --admin-blue-hover: #3E94C5;
   --admin-blue-disabled: #AED6EC;
   --admin-blue-soft: #B8DCF0;
+  --admin-periwinkle: #8E98DC;
+  --admin-periwinkle-hover: #7B86CE;
+  --admin-periwinkle-soft: #D8DCF5;
+  --admin-periwinkle-disabled: #CFD4EE;
   --app-font: Inter;
 }
 
@@ -77,4 +81,12 @@ body {
   --section-accent-soft: var(--admin-blue-soft);
   --section-accent-disabled-bg: var(--admin-blue-disabled);
   --section-accent-disabled-text: #FFF;
+}
+
+.accent-periwinkle {
+  --section-accent: var(--admin-periwinkle);
+  --section-accent-hover: var(--admin-periwinkle-hover);
+  --section-accent-soft: var(--admin-periwinkle-soft);
+  --section-accent-disabled-bg: var(--admin-periwinkle-disabled);
+  --section-accent-disabled-text: #F4F5FB;
 }

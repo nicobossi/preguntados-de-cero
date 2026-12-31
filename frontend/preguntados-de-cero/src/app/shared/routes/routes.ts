@@ -11,3 +11,4 @@ export const LOGIN_URL = "login";
 export const ADMIN_URL = "admin";
 export const ADMIN_LEVEL_URL = "level";
 export const ADMIN_THEME_URL = "theme";
+export const ADMIN_QUESTION_URL = "question";

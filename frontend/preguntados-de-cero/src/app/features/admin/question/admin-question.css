@@ -1,0 +1,63 @@
+/* Ajustes del bloque de color de app-admin-form (ver sus variables en admin-form.css) */
+:host {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  --admin-hero-pt: 46px;
+  --admin-hero-pt-desktop: 74px;
+  --admin-hero-min-height: 425px;
+  --admin-hero-min-height-desktop: 475px;
+}
+
+app-step-nav {
+  margin-top: 24px;
+}
+
+.nav--hidden {
+  display: none;
+}
+
+.inline-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.responses {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-self: center;
+  width: 296px;
+  max-width: 90%;
+}
+
+.link-action {
+  align-self: center;
+  padding: 4px 8px;
+  border: none;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 15px;
+  color: #fff;
+  background: none;
+  cursor: pointer;
+}
+
+.link-action:hover {
+  text-decoration: underline;
+}
+
+.link-action:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+@media screen and (min-width: 768px) {
+  app-step-nav {
+    margin-top: 30px;
+  }
+}
