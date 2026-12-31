@@ -1,0 +1,78 @@
+<label class="label" for="question-theme">Tematica</label>
+
+<div class="combobox">
+  <div class="field combobox__field">
+    <input
+      id="question-theme"
+      class="combobox__input"
+      type="text"
+      role="combobox"
+      autocomplete="off"
+      placeholder="Buscar o elegir..."
+      aria-autocomplete="list"
+      aria-controls="question-theme-list"
+      [attr.aria-expanded]="open()"
+      [formControl]="query()"
+      (focus)="openList()"
+    />
+
+    <button
+      type="button"
+      class="combobox__toggle"
+      aria-label="Desplegar tematicas"
+      (click)="toggle()"
+    >
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path
+          d="M6 9L12 15L18 9"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+  </div>
+
+  @if (open()) {
+    <ul id="question-theme-list" class="combobox__list field-scroll" role="listbox">
+      @for (theme of themes(); track theme.id) {
+        <li
+          role="option"
+          class="combobox__option"
+          [class.combobox__option--selected]="isSelected(theme)"
+          [attr.aria-selected]="isSelected(theme)"
+          (click)="select(theme)"
+        >
+          {{ theme.name }}
+        </li>
+      }
+
+      @if (loaded() && themes().length === 0) {
+        <li class="combobox__message">Sin resultados</li>
+      }
+
+      @if (hasMore()) {
+        <li class="combobox__more">
+          <button
+            type="button"
+            [disabled]="loading()"
+            (mousedown)="$event.preventDefault()"
+            (click)="loadMore()"
+          >
+            <span>Más opciones</span>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M6 9L12 15L18 9"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+        </li>
+      }
+    </ul>
+  }
+</div>

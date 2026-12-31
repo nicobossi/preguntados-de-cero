@@ -1,0 +1,32 @@
+<app-text-field
+  [fieldId]="'response-' + index()"
+  [label]="'Respuesta ' + (index() + 1)"
+  placeholder="Ingrese la respuesta."
+  [multiline]="true"
+  [rows]="3"
+  [maxLength]="maxLength"
+  [control]="group().controls.text"
+/>
+
+<div class="response__footer">
+  <label class="response__correct">
+    <input
+      type="checkbox"
+      class="response__checkbox"
+      [formControl]="group().controls.isCorrect"
+      (change)="onCorrectChange($event)"
+    />
+    <span>Opción correcta</span>
+  </label>
+
+  @if (removable()) {
+    <button
+      type="button"
+      class="response__remove"
+      aria-label="Quitar respuesta"
+      (click)="remove.emit()"
+    >
+      &#10005;
+    </button>
+  }
+</div>

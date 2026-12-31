@@ -5,6 +5,7 @@ import { RegisteredTheme } from '@/app/shared/types/gameTheme';
 import { SpringPage } from '@/app/shared/types/page';
 import { environment } from '@/environments/environment';
 
+/** Busqueda paginada de tematicas de un nivel, por coincidencia parcial del nombre. */
 @Injectable()
 export class ThemeSearchService {
   private httpClient = inject(HttpClient);
@@ -14,10 +15,11 @@ export class ThemeSearchService {
   search(
     levelId: number,
     name: string,
+    page: number,
     pageSize: number,
-    onSuccess: (page: SpringPage<RegisteredTheme>) => void,
+    onSuccess: (result: SpringPage<RegisteredTheme>) => void,
   ): void {
-    const params = { difficultyId: levelId, name, size: pageSize };
+    const params = { difficultyId: levelId, name, page, size: pageSize };
 
     this.loadService.handleResponse(
       () => this.httpClient.get<SpringPage<RegisteredTheme>>(this.url, { params }),

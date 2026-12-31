@@ -1,0 +1,136 @@
+.combobox {
+  position: relative;
+  z-index: 20;
+}
+
+.combobox__field {
+  display: flex;
+  align-items: center;
+  padding: 0;
+}
+
+.combobox__field:focus-within {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+}
+
+.combobox__input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 0 0 18px;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 19px;
+  color: #000;
+  outline: none;
+}
+
+.combobox__input::placeholder {
+  color: #8e8e93;
+}
+
+.combobox__toggle {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  height: 100%;
+  padding: 0 14px;
+  border: none;
+  background: none;
+  color: #7a7a80;
+  cursor: pointer;
+}
+
+.combobox__toggle:hover {
+  color: var(--section-accent, var(--admin-dark));
+}
+
+.combobox__toggle:focus-visible {
+  outline: 2px solid var(--admin-dark);
+  outline-offset: -4px;
+}
+
+.combobox__toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+.combobox__list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: 215px;
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+  border-radius: 0 0 var(--field-radius) var(--field-radius);
+  color: #000;
+  background-color: #fff;
+  box-shadow: 0 12px 26px rgba(19, 65, 94, 0.18);
+}
+
+.combobox__option,
+.combobox__message {
+  display: flex;
+  align-items: center;
+  min-height: 43px;
+  padding: 0 18px;
+  font-size: 17px;
+}
+
+.combobox__option {
+  cursor: pointer;
+}
+
+.combobox__option:hover,
+.combobox__option--selected {
+  background-color: var(--section-accent-soft, var(--admin-disabled-bg));
+}
+
+.combobox__option--selected {
+  font-weight: 500;
+}
+
+.combobox__more button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 18px;
+  border: none;
+  border-top: 1px solid #eeeef2;
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: #5a67ba;
+  background-color: #fafafc;
+  cursor: pointer;
+}
+
+.combobox__more button:hover:enabled {
+  color: #3f2773;
+  background-color: #eceffd;
+}
+
+.combobox__more button:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+.combobox__more svg {
+  width: 18px;
+  height: 18px;
+}
+
+.combobox__message {
+  justify-content: center;
+  font-size: 15.5px;
+  color: #757582;
+  text-align: center;
+}
