@@ -10,10 +10,12 @@ button {
   border-radius: 999px;
   font: inherit;
   font-size: 19px;
-  color: #FFF;
+  color: #fff;
   background-color: var(--section-accent, var(--admin-lilac));
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
 button:hover:enabled {
@@ -31,8 +33,27 @@ button:disabled {
   cursor: not-allowed;
 }
 
+/* Version chica: acciones dentro de un paso del formulario */
+button.pill--compact {
+  width: 172px;
+  height: 40px;
+  font-size: 15px;
+}
+
+button.pill--secondary {
+  background-color: #4d4591;
+}
+
+button.pill--secondary:hover:enabled {
+  background-color: #3f2773;
+}
+
 @media screen and (min-width: 768px) {
   button {
     font-size: 21px;
+  }
+
+  button.pill--compact {
+    font-size: 15px;
   }
 }

@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { booleanAttribute, Component, input } from '@angular/core';
 
 @Component({
   selector: 'app-pill-button',
@@ -10,4 +10,6 @@ export class PillButton {
   label = input.required<string>();
   disabled = input(false);
   type = input<'button' | 'submit'>('submit');
+  compact = input(false, { transform: booleanAttribute });
+  secondary = input(false, { transform: booleanAttribute });
 }

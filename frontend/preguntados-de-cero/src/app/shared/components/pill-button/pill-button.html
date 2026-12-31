@@ -1,1 +1,8 @@
-<button [type]="type()" [disabled]="disabled()">{{ label() }}</button>
+<button
+  [type]="type()"
+  [disabled]="disabled()"
+  [class.pill--compact]="compact()"
+  [class.pill--secondary]="secondary()"
+>
+  {{ label() }}
+</button>
