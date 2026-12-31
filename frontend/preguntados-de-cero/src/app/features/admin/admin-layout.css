@@ -28,7 +28,9 @@
   color: var(--admin-muted);
   background: none;
   cursor: pointer;
-  transition: color 0.15s ease, background-color 0.15s ease;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
 }
 
 .logout:hover {
@@ -43,6 +45,14 @@
   flex-shrink: 0;
   width: 16px;
   height: 16px;
+}
+
+/* Mobile: si una pantalla usa bloque de alto fijo (fill), el panel ocupa el alto del dispositivo */
+@media screen and (max-width: 767.98px) {
+  .admin__panel:has(.admin-form--fill) {
+    height: 100dvh;
+    overflow: hidden;
+  }
 }
 
 /* Desktop: card centrada sobre un lienzo, y "Cerrar sesión" fijo arriba a la derecha */

@@ -1,8 +1,15 @@
-<form class="admin-form" [formGroup]="form()" (ngSubmit)="submitted.emit()">
+<form
+  class="admin-form"
+  [class.admin-form--fill]="fill()"
+  [formGroup]="form()"
+  (ngSubmit)="submitted.emit()"
+>
   <section class="admin-form__hero">
     <div class="admin-form__fields">
       <ng-content />
     </div>
+
+    <ng-content select="[nav]" />
   </section>
 
   <div class="admin-form__actions">

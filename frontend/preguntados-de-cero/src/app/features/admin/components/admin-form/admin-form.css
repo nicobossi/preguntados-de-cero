@@ -26,7 +26,7 @@
   min-height: var(--admin-hero-min-height, clamp(320px, 58dvh, 425px));
   padding-top: var(--admin-hero-pt, clamp(48px, 15dvh, 106px));
   padding-bottom: 32px;
-  color: #FFF;
+  color: #fff;
   background-color: var(--section-accent, var(--admin-lilac));
   border-radius: 0 0 145px 145px / 0 0 130px 130px;
   transition: padding-top 0.18s ease;
@@ -52,6 +52,29 @@
   max-width: 85%;
 }
 
+/* Modo llenado: el bloque ocupa el alto restante y solo se desplazan los campos */
+.admin-form--fill {
+  min-height: 0;
+}
+
+.admin-form--fill .admin-form__hero {
+  flex: 1;
+  min-height: 0;
+}
+
+.admin-form--fill .admin-form__fields {
+  flex: 1;
+  min-height: 0;
+  width: 348px;
+  max-width: 94%;
+  overflow-y: auto;
+  padding: 8px 0 14px;
+}
+
+.admin-form--fill .admin-form__actions {
+  flex: none;
+}
+
 @media screen and (min-width: 768px) {
   .admin-form__hero {
     min-height: var(--admin-hero-min-height-desktop, 430px);
@@ -67,5 +90,9 @@
   .admin-form__action {
     width: 340px;
     max-width: 90%;
+  }
+
+  .admin-form--fill .admin-form__fields {
+    width: 420px;
   }
 }
